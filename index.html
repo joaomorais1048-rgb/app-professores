@@ -110,4 +110,24 @@
         const resp = await fetch('/.netlify/functions/gerar', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body
+                              body: JSON.stringify(dados)
+                });
+                const data = await resp.json();
+
+                if (!resp.ok) {
+                    throw new Error(data.error || 'Erro ao gerar a ficha.');
+                }
+
+                conteudo.innerHTML = data.ficha || data.resultado || data.text || data.conteudo || JSON.stringify(data);
+                resDiv.style.display = 'block';
+            } catch (err) {
+                alert('Erro: ' + err.message);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Gerar Ficha em 1 Minuto';
+            }
+        }
+    </script>
+</body>
+</html>
+
