@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fichas e Testes em 1 Minuto (PT-PT)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #f4f6f9; color: #1e293b; padding: 20px; }
+    .container { max-width: 760px; margin: 0 auto; }
+    .card { background: #fff; padding: 28px; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.06); margin-bottom: 24px; }
+    h1 { font-size: 24px; margin-bottom: 6px; color: #0f172a; }
+    .sub { color: #64748b; font-size: 14px; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #334155; }
+    select, input, textarea { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 15px; outline: none; }
+    textarea { min-height: 90px; resize: vertical; margin-bottom: 14px; }
+    .check { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; font-size: 14px; }
+    .check input { width: auto; }
+    button { width: 100%; background: #2563eb; color: #fff; border: none; padding: 14px; font-size: 16px; font-weight: 700; border-radius: 10px; cursor: pointer; }
+    button:hover { background: #1d4ed8; }
+    button:disabled { background: #94a3b8; cursor: not-allowed; }
+    .acoes { display: flex; gap: 10px; margin-bottom: 16px; }
+    .btn-sec { background: #0f172a; }
+    .btn-sec:hover { background: #334155; }
+    #resultado { display: none; line-height: 1.6; }
+    #conteudo-ficha h2, #conteudo-ficha h3 { margin: 16px 0 8px; color: #0f172a; }
+    #conteudo-ficha p, #conteudo-ficha li { margin-bottom: 8px; }
+    #conteudo-ficha ul, #conteudo-ficha ol { padding-left: 22px; margin-bottom: 12px; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .no-print { display: none !important; }
+      .card { box-shadow: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card no-print">
+      <h1>Gerador de Fichas e Testes (PT-PT)</h1>
+      <p class="sub">Alinhado com as Aprendizagens Essenciais • Pronto a imprimir</p>
+
+      <div class="grid">
+        <div>
+          <label for="ano">Ano de escolaridade</label>
+          <select id="ano">
+            <option>1.º ano</option><option>2.º ano</option><option>3.º ano</option>
+            <option>4.º ano</option><option selected>5.º ano</option><option>6.º ano</option>
+            <option>7.º ano</option><option>8.º ano</option><option>9.º ano</option>
+            <option>10.º ano</option><option>11.º ano</option><option>12.º ano</option>
+          </select>
+        </div>
+        <div>
+          <label for="tipo">Tipo de documento</label>
+          <select id="tipo">
+            <option>Ficha de Trabalho</option>
+            <option>Teste de Avaliação</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 14px;">
+        <label for="disciplina">Disciplina</label>
+        <input type="text" id="disciplina" placeholder="Ex.: Português, Matemática, História e Geografia de Portugal...">
+      </div>
+
+      <label for="tema">Tema ou texto de apoio</label>
+      <textarea id="tema" placeholder="Ex.: D. Afonso Henriques e a formação de Portugal (ou cola aqui um texto do manual)"></textarea>
+
+      <label class="check">
+        <input type="checkbox" id="adaptada">
+        Incluir versão adaptada (alunos com dificuldades de aprendizagem)
+      </label>
+
+      <button id="btn-gerar" onclick="gerarFicha()">Gerar Ficha em 1 Minuto</button>
+    </div>
+
+    <div id="resultado" class="card">
+      <div class="acoes no-print">
+        <button class="btn-sec" onclick="window.print()">Imprimir / Guardar em PDF</button>
+      </div>
+      <div id="conteudo-ficha"></div>
+    </div>
+  </div>
+
+  <script>
+    async function gerarFicha() {
+      const btn = document.getElementById('btn-gerar');
+      const resDiv = document.getElementById('resultado');
+      const conteudo = document.getElementById('conteudo-ficha');
+
+      const dados = {
+        ano: document.getElementById('ano').value,
+        tipo: document.getElementById('tipo').value,
+        disciplina: document.getElementById('disciplina').value.trim(),
+        tema: document.getElementById('tema').value.trim(),
+        adaptada: document.getElementById('adaptada').checked
+      };
+
+      if (!dados.disciplina || !dados.tema) {
+        alert('Preenche a disciplina e o tema primeiro.');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'A gerar ficha... (aguarda 5 segundos)';
+
+      try {
+        const resp = await fetch('/.netlify/functions/gerar', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body
