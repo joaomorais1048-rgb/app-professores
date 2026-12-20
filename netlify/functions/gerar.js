@@ -1,6 +1,6 @@
 exports.handler = async (event) => {
   if (event.httpMethod !== 'POST') {
-    return { statusCode: 405, body: 'Método não permitido' };
+    return { statusCode: 405, body: 'Method Not Allowed' };
   }
 
   try {
@@ -8,21 +8,26 @@ exports.handler = async (event) => {
     const apiKey = process.env.GEMINI_API_KEY;
 
     if (!apiKey) {
-      return { statusCode: 500, body: JSON.stringify({ erro: 'Chave da API não configurada no Netlify.' }) };
+      return {
+        statusCode: 500,
+        body: JSON.stringify({ error: 'Chave GEMINI_API_KEY não configurada no Netlify.' })
+      };
     }
 
-    const prompt = `És um professor experiente em Portugal. Cria um(a) ${tipo} de ${disciplina} para o ${ano} sobre o tema: "${tema}".
-Regras obrigatórias:
-- Escreve estritamente em Português de Portugal (PT-PT) e alinhado com as Aprendizagens Essenciais.
-- Inclui cabeçalho (Nome, Turma, Data), 5 a 6 questões variadas (escolha múltipla, verdadeiro/falso e resposta curta) e no final uma secção separada com a "Grelha de Correção".
-${adaptada ? '- Inclui também uma secção no final com uma "Versão Adaptada" (enunciados mais simples e diretos para alunos com dificuldades).' : ''}
-- Devolve APENAS código HTML limpo (usando <h2>, <h3>, <p>, <ol>, <li>, <hr>), sem blocos de markdown (\`\`\`html) nem texto fora da ficha.`;
+    const prompt = `Cria um(a) ${tipo} de ${disciplina} para o ${ano} sobre o tema: "${tema}".
+- Escreve estritamente em Português de Portugal (PT-PT), alinhado com as Aprendizagens Essenciais.
+- Inclui cabeçalho (Nome, Turma, Data), perguntas bem estruturadas e espaço para respostas.
+${adaptada ? '- Inclui também uma secção com versão adaptada para alunos com dificuldades de aprendizagem.' : ''}
+- Devolve APENAS código HTML limpo (usando h2, h3, p, ol, li, strong), sem tags <html> ou <body>.`;
 
     const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
+      'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',
       {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': apiKey
+        },
         body: JSON.stringify({
           contents: [{ parts: [{ text: prompt }] }]
         })
@@ -30,10 +35,21 @@ ${adaptada ? '- Inclui também uma secção no final com uma "Versão Adaptada" 
     );
 
     const data = await response.json();
+
+    if (!response.ok) {
+      return {
+        statusCode: 500,
+        body: JSON.stringify({ error: data.error?.message || 'Erro na API do Gemini.' })
+      };
+    }
+
     const texto = data.candidates?.[0]?.content?.parts?.[0]?.text;
 
     if (!texto) {
-      return { statusCode: 500, body: JSON.stringify({ erro: 'A IA não devolveu resposta.' }) };
+      return {
+        statusCode: 500,
+        body: JSON.stringify({ error: 'A IA não devolveu texto.' })
+      };
     }
 
     const htmlLimpo = texto.replace(/```html|```/g, '').trim();
@@ -41,9 +57,12 @@ ${adaptada ? '- Inclui também uma secção no final com uma "Versão Adaptada" 
     return {
       statusCode: 200,
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ html: htmlLimpo })
+      body: JSON.stringify({ ficha: htmlLimpo, html: htmlLimpo })
     };
   } catch (err) {
-    return { statusCode: 500, body: JSON.stringify({ erro: err.message }) };
+    return {
+      statusCode: 500,
+      body: JSON.stringify({ error: err.message })
+    };
   }
 };
