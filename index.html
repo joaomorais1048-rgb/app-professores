@@ -4,11 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Fichas e Testes em 1 Minuto (PT-PT)</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background: #f4f6f9; color: #1e293b; padding: 16px; }
     .container { max-width: 780px; margin: 0 auto; }
-    .card { background: #fff; padding: 24px; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.06); margin-bottom: 20px; }
+    .card { background: #fff; padding: 24px; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.06); margin-bottom: 20px; max-width: 100%; overflow: hidden; }
     h1 { font-size: 23px; margin-bottom: 4px; color: #0f172a; }
     .sub { color: #64748b; font-size: 14px; margin-bottom: 18px; }
 
@@ -35,24 +36,50 @@
 
     .erro-box { display: none; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; padding: 12px; border-radius: 10px; font-size: 14px; margin-top: 12px; }
 
-    .acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    .btn-sec { flex: 1; min-width: 140px; background: #0f172a; color: #fff; border: none; padding: 11px; font-size: 14px; font-weight: 600; border-radius: 10px; cursor: pointer; }
+    .acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .btn-sec { flex: 1; min-width: 120px; background: #0f172a; color: #fff; border: none; padding: 11px; font-size: 14px; font-weight: 600; border-radius: 10px; cursor: pointer; }
+    .btn-pdf { background: #dc2626; }
     .btn-word { background: #1d4ed8; }
     .btn-sec:hover { opacity: 0.9; }
+    .btn-sec:disabled { background: #94a3b8; cursor: not-allowed; }
+
+    .aviso-revisao { font-size: 12px; color: #64748b; background: #f8fafc; border: 1px solid #e2e8f0; padding: 8px 10px; border-radius: 8px; margin-bottom: 16px; }
 
     .oculto { display: none; }
     #resultado { display: none; line-height: 1.6; }
+    #conteudo-ficha { max-width: 100%; overflow-wrap: break-word; }
     #conteudo-ficha h2, #conteudo-ficha h3 { margin: 16px 0 8px; color: #0f172a; }
     #conteudo-ficha p, #conteudo-ficha li { margin-bottom: 8px; }
     #conteudo-ficha ul, #conteudo-ficha ol { padding-left: 22px; margin-bottom: 12px; }
-    #conteudo-ficha table { width: 100%; border-collapse: collapse; margin: 12px 0; }
-    #conteudo-ficha th, #conteudo-ficha td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
     #conteudo-ficha hr { border: none; border-top: 1px solid #cbd5e1; margin: 20px 0; }
+
+    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 12px 0; border: 1px solid #e2e8f0; border-radius: 8px; }
+    #conteudo-ficha table { width: 100%; min-width: 440px; border-collapse: collapse; font-size: 14px; }
+    #conteudo-ficha th, #conteudo-ficha td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+
+    @media (max-width: 600px) {
+      .card { padding: 18px; }
+      #conteudo-ficha th, #conteudo-ficha td { padding: 6px 8px; font-size: 13px; }
+    }
+
+    /* Estilos usados ao gerar o ficheiro PDF A4 */
+    .pdf-doc { font-family: Arial, sans-serif; font-size: 10.5pt; line-height: 1.5; color: #0f172a; width: 100%; background: #fff; }
+    .pdf-doc h2 { font-size: 14pt; margin: 14px 0 6px; color: #0f172a; page-break-after: avoid; break-after: avoid; }
+    .pdf-doc h3 { font-size: 12pt; margin: 12px 0 6px; color: #0f172a; page-break-after: avoid; break-after: avoid; }
+    .pdf-doc p, .pdf-doc li { margin-bottom: 6px; }
+    .pdf-doc ul, .pdf-doc ol { padding-left: 20px; margin-bottom: 10px; }
+    .pdf-doc hr { border: none; border-top: 1px solid #cbd5e1; margin: 16px 0; }
+    .pdf-doc .table-wrap { overflow: visible; border: none; margin: 10px 0; }
+    .pdf-doc table { width: 100%; min-width: 0; border-collapse: collapse; font-size: 9.5pt; }
+    .pdf-doc th, .pdf-doc td { border: 1px solid #94a3b8; padding: 6px 8px; text-align: left; vertical-align: top; word-break: break-word; overflow-wrap: break-word; }
+    .pdf-doc tr { page-break-inside: avoid; break-inside: avoid; }
 
     @media print {
       body { background: #fff; padding: 0; }
       .no-print { display: none !important; }
-      .card { box-shadow: none; padding: 0; }
+      .card { box-shadow: none; padding: 0; overflow: visible; }
+      .table-wrap { overflow: visible !important; border: none !important; }
+      #conteudo-ficha table { min-width: 0 !important; width: 100% !important; font-size: 10.5pt; }
     }
   </style>
 </head>
@@ -167,8 +194,12 @@
 
     <div id="resultado" class="card">
       <div class="acoes no-print">
+        <button id="btn-pdf" class="btn-sec btn-pdf" onclick="descarregarPDF()">Descarregar PDF</button>
         <button class="btn-sec btn-word" onclick="descarregarWord()">Descarregar Word (.doc)</button>
-        <button class="btn-sec" onclick="window.print()">Imprimir / PDF</button>
+        <button class="btn-sec" onclick="window.print()">Imprimir</button>
+      </div>
+      <div class="aviso-revisao no-print">
+        Nota: revê sempre as respostas e cotações geradas antes de distribuir aos alunos.
       </div>
       <div id="conteudo-ficha"></div>
     </div>
@@ -213,6 +244,16 @@
         };
         reader.onerror = reject;
         reader.readAsDataURL(file);
+      });
+    }
+
+    function embrulharTabelas(container) {
+      container.querySelectorAll('table').forEach((tabela) => {
+        if (tabela.parentNode.classList && tabela.parentNode.classList.contains('table-wrap')) return;
+        const wrap = document.createElement('div');
+        wrap.className = 'table-wrap';
+        tabela.parentNode.insertBefore(wrap, tabela);
+        wrap.appendChild(tabela);
       });
     }
 
@@ -276,6 +317,7 @@
         }
 
         conteudo.innerHTML = data.ficha || data.html;
+        embrulharTabelas(conteudo);
         resDiv.style.display = 'block';
         resDiv.scrollIntoView({ behavior: 'smooth' });
       } catch (err) {
@@ -286,11 +328,45 @@
       }
     }
 
+    async function descarregarPDF() {
+      const btn = document.getElementById('btn-pdf');
+      const textoOriginal = btn.textContent;
+      const conteudo = document.getElementById('conteudo-ficha');
+
+      if (typeof html2pdf === 'undefined') {
+        window.print();
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'A gerar PDF...';
+
+      const clone = document.createElement('div');
+      clone.className = 'pdf-doc';
+      clone.innerHTML = conteudo.innerHTML;
+
+      try {
+        await html2pdf().set({
+          margin: [12, 12, 12, 12],
+          filename: 'documento-professor.pdf',
+          image: { type: 'jpeg', quality: 0.96 },
+          html2canvas: { scale: 2, useCORS: true, windowWidth: 800 },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+          pagebreak: { mode: ['css', 'legacy'] }
+        }).from(clone).save();
+      } catch (err) {
+        window.print();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = textoOriginal;
+      }
+    }
+
     function descarregarWord() {
       const htmlConteudo = document.getElementById('conteudo-ficha').innerHTML;
       const doc = `
         <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
-        <head><meta charset='utf-8'><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.5;}table{border-collapse:collapse;width:100%;}th,td{border:1px solid #999;padding:6px;}</style></head>
+        <head><meta charset='utf-8'><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.5;}table{border-collapse:collapse;width:100%;}th,td{border:1px solid #999;padding:6px;vertical-align:top;}</style></head>
         <body>${htmlConteudo}</body></html>`;
       const blob = new Blob(['\ufeff', doc], { type: 'application/msword' });
       const url = URL.createObjectURL(blob);
