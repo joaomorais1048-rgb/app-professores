@@ -6,28 +6,49 @@
   <title>Fichas e Testes em 1 Minuto (PT-PT)</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: #f4f6f9; color: #1e293b; padding: 20px; }
-    .container { max-width: 760px; margin: 0 auto; }
-    .card { background: #fff; padding: 28px; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.06); margin-bottom: 24px; }
-    h1 { font-size: 24px; margin-bottom: 6px; color: #0f172a; }
-    .sub { color: #64748b; font-size: 14px; margin-bottom: 20px; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    body { background: #f4f6f9; color: #1e293b; padding: 16px; }
+    .container { max-width: 780px; margin: 0 auto; }
+    .card { background: #fff; padding: 24px; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.06); margin-bottom: 20px; }
+    h1 { font-size: 23px; margin-bottom: 4px; color: #0f172a; }
+    .sub { color: #64748b; font-size: 14px; margin-bottom: 18px; }
+
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: #e2e8f0; padding: 4px; border-radius: 12px; margin-bottom: 20px; }
+    .tab { background: transparent; color: #475569; padding: 10px; font-size: 14px; font-weight: 700; border: none; border-radius: 9px; cursor: pointer; }
+    .tab.ativa { background: #fff; color: #2563eb; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
     @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
-    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #334155; }
-    select, input, textarea { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 15px; outline: none; }
-    textarea { min-height: 90px; resize: vertical; margin-bottom: 14px; }
-    .check { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; font-size: 14px; }
-    .check input { width: auto; }
-    button { width: 100%; background: #2563eb; color: #fff; border: none; padding: 14px; font-size: 16px; font-weight: 700; border-radius: 10px; cursor: pointer; }
-    button:hover { background: #1d4ed8; }
-    button:disabled { background: #94a3b8; cursor: not-allowed; }
-    .acoes { display: flex; gap: 10px; margin-bottom: 16px; }
-    .btn-sec { background: #0f172a; }
-    .btn-sec:hover { background: #334155; }
+
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; color: #334155; }
+    select, input[type="text"], textarea { width: 100%; padding: 11px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 15px; outline: none; margin-bottom: 12px; }
+    textarea { min-height: 85px; resize: vertical; }
+
+    .upload-box { border: 1.5px dashed #94a3b8; border-radius: 10px; padding: 12px; margin-bottom: 14px; background: #f8fafc; font-size: 13px; color: #475569; }
+    .upload-box input { margin-top: 6px; width: 100%; font-size: 13px; }
+
+    .check { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 14px; font-weight: 500; cursor: pointer; }
+    .check input { width: auto; margin: 0; }
+
+    .btn-main { width: 100%; background: #2563eb; color: #fff; border: none; padding: 14px; font-size: 16px; font-weight: 700; border-radius: 10px; cursor: pointer; margin-top: 8px; }
+    .btn-main:hover { background: #1d4ed8; }
+    .btn-main:disabled { background: #94a3b8; cursor: not-allowed; }
+
+    .erro-box { display: none; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; padding: 12px; border-radius: 10px; font-size: 14px; margin-top: 12px; }
+
+    .acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .btn-sec { flex: 1; min-width: 140px; background: #0f172a; color: #fff; border: none; padding: 11px; font-size: 14px; font-weight: 600; border-radius: 10px; cursor: pointer; }
+    .btn-word { background: #1d4ed8; }
+    .btn-sec:hover { opacity: 0.9; }
+
+    .oculto { display: none; }
     #resultado { display: none; line-height: 1.6; }
     #conteudo-ficha h2, #conteudo-ficha h3 { margin: 16px 0 8px; color: #0f172a; }
     #conteudo-ficha p, #conteudo-ficha li { margin-bottom: 8px; }
     #conteudo-ficha ul, #conteudo-ficha ol { padding-left: 22px; margin-bottom: 12px; }
+    #conteudo-ficha table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+    #conteudo-ficha th, #conteudo-ficha td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
+    #conteudo-ficha hr { border: none; border-top: 1px solid #cbd5e1; margin: 20px 0; }
+
     @media print {
       body { background: #fff; padding: 0; }
       .no-print { display: none !important; }
@@ -38,96 +59,247 @@
 <body>
   <div class="container">
     <div class="card no-print">
-      <h1>Gerador de Fichas e Testes (PT-PT)</h1>
-      <p class="sub">Alinhado com as Aprendizagens Essenciais • Pronto a imprimir</p>
+      <h1>Assistente de Professores (PT-PT)</h1>
+      <p class="sub">Alinhado com as Aprendizagens Essenciais • Criar e Corrigir em 1 minuto</p>
 
-      <div class="grid">
-        <div>
-          <label for="ano">Ano de escolaridade</label>
-          <select id="ano">
-            <option>1.º ano</option><option>2.º ano</option><option>3.º ano</option>
-            <option>4.º ano</option><option selected>5.º ano</option><option>6.º ano</option>
-            <option>7.º ano</option><option>8.º ano</option><option>9.º ano</option>
-            <option>10.º ano</option><option>11.º ano</option><option>12.º ano</option>
-          </select>
-        </div>
-        <div>
-          <label for="tipo">Tipo de documento</label>
-          <select id="tipo">
-            <option>Ficha de Trabalho</option>
-            <option>Teste de Avaliação</option>
-          </select>
-        </div>
+      <div class="tabs">
+        <button id="tab-criar" class="tab ativa" onclick="mudarTab('criar')">Criar Ficha / Teste</button>
+        <button id="tab-corrigir" class="tab" onclick="mudarTab('corrigir')">Corrigir Teste</button>
       </div>
 
-      <div style="margin-bottom: 14px;">
-        <label for="disciplina">Disciplina</label>
-        <input type="text" id="disciplina" placeholder="Ex.: Português, Matemática, História e Geografia de Portugal...">
+      <!-- SEPARADOR CRIAR -->
+      <div id="painel-criar">
+        <div class="grid">
+          <div>
+            <label for="ano">Ano de escolaridade</label>
+            <select id="ano">
+              <option>1.º ano</option><option>2.º ano</option><option>3.º ano</option>
+              <option>4.º ano</option><option selected>5.º ano</option><option>6.º ano</option>
+              <option>7.º ano</option><option>8.º ano</option><option>9.º ano</option>
+              <option>10.º ano</option><option>11.º ano</option><option>12.º ano</option>
+            </select>
+          </div>
+          <div>
+            <label for="tipo">Tipo de documento</label>
+            <select id="tipo">
+              <option>Ficha de Trabalho</option>
+              <option>Teste de Avaliação</option>
+              <option>Mini-Teste</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div>
+            <label for="disciplina">Disciplina</label>
+            <input type="text" id="disciplina" placeholder="Ex.: Português, Matemática...">
+          </div>
+          <div>
+            <label for="escala">Escala de cotações</label>
+            <select id="escala">
+              <option value="0 a 100%">0 a 100% (Básico)</option>
+              <option value="0 a 20 valores">0 a 20 valores (Secundário)</option>
+            </select>
+          </div>
+        </div>
+
+        <label for="tema">Tema ou texto de apoio</label>
+        <textarea id="tema" placeholder="Ex.: D. Afonso Henriques (ou cola aqui um texto do manual)"></textarea>
+
+        <div class="upload-box">
+          <strong>Opcional:</strong> Foto de uma página do manual
+          <input type="file" id="foto-manual" accept="image/*">
+        </div>
+
+        <label class="check">
+          <input type="checkbox" id="criterios" checked>
+          Incluir critérios de correção e cotações
+        </label>
+
+        <label class="check">
+          <input type="checkbox" id="adaptada">
+          Incluir versão adaptada (alunos com dificuldades de aprendizagem)
+        </label>
+
+        <button id="btn-criar" class="btn-main" onclick="enviarPedido('criar')">Gerar Ficha em 1 Minuto</button>
       </div>
 
-      <label for="tema">Tema ou texto de apoio</label>
-      <textarea id="tema" placeholder="Ex.: D. Afonso Henriques e a formação de Portugal (ou cola aqui um texto do manual)"></textarea>
+      <!-- SEPARADOR CORRIGIR -->
+      <div id="painel-corrigir" class="oculto">
+        <div class="grid">
+          <div>
+            <label for="c-ano">Ano de escolaridade</label>
+            <select id="c-ano">
+              <option>1.º ano</option><option>2.º ano</option><option>3.º ano</option>
+              <option>4.º ano</option><option selected>5.º ano</option><option>6.º ano</option>
+              <option>7.º ano</option><option>8.º ano</option><option>9.º ano</option>
+              <option>10.º ano</option><option>11.º ano</option><option>12.º ano</option>
+            </select>
+          </div>
+          <div>
+            <label for="c-escala">Escala de classificação</label>
+            <select id="c-escala">
+              <option value="0 a 100%">0 a 100%</option>
+              <option value="0 a 20 valores">0 a 20 valores</option>
+            </select>
+          </div>
+        </div>
 
-      <label class="check">
-        <input type="checkbox" id="adaptada">
-        Incluir versão adaptada (alunos com dificuldades de aprendizagem)
-      </label>
+        <label for="c-disciplina">Disciplina</label>
+        <input type="text" id="c-disciplina" placeholder="Ex.: História, Ciências, Português...">
 
-      <button id="btn-gerar" onclick="gerarFicha()">Gerar Ficha em 1 Minuto</button>
+        <label for="c-enunciado">Enunciado ou critérios (opcional)</label>
+        <textarea id="c-enunciado" placeholder="Cola aqui as perguntas ou critérios de correção (se tiveres)"></textarea>
+
+        <label for="c-respostas">Respostas do aluno (texto)</label>
+        <textarea id="c-respostas" placeholder="Cola aqui as respostas do aluno ou envia foto abaixo"></textarea>
+
+        <div class="upload-box">
+          <strong>Foto do teste do aluno:</strong>
+          <input type="file" id="foto-teste" accept="image/*">
+        </div>
+
+        <button id="btn-corrigir" class="btn-main" onclick="enviarPedido('corrigir')">Corrigir Teste Agora</button>
+      </div>
+
+      <div id="erro-box" class="erro-box"></div>
     </div>
 
     <div id="resultado" class="card">
       <div class="acoes no-print">
-        <button class="btn-sec" onclick="window.print()">Imprimir / Guardar em PDF</button>
+        <button class="btn-sec btn-word" onclick="descarregarWord()">Descarregar Word (.doc)</button>
+        <button class="btn-sec" onclick="window.print()">Imprimir / PDF</button>
       </div>
       <div id="conteudo-ficha"></div>
     </div>
   </div>
 
   <script>
-    async function gerarFicha() {
-      const btn = document.getElementById('btn-gerar');
+    function mudarTab(tab) {
+      document.getElementById('painel-criar').classList.toggle('oculto', tab !== 'criar');
+      document.getElementById('painel-corrigir').classList.toggle('oculto', tab !== 'corrigir');
+      document.getElementById('tab-criar').classList.toggle('ativa', tab === 'criar');
+      document.getElementById('tab-corrigir').classList.toggle('ativa', tab === 'corrigir');
+      mostrarErro('');
+    }
+
+    function mostrarErro(msg) {
+      const box = document.getElementById('erro-box');
+      if (!msg) { box.style.display = 'none'; box.textContent = ''; return; }
+      box.textContent = msg;
+      box.style.display = 'block';
+    }
+
+    function lerImagemReduzida(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const max = 1200;
+            let w = img.width, h = img.height;
+            if (w > max || h > max) {
+              if (w > h) { h = Math.round(h * max / w); w = max; }
+              else { w = Math.round(w * max / h); h = max; }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+            resolve({ base64: dataUrl.split(',')[1], mime: 'image/jpeg' });
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function enviarPedido(modo) {
+      mostrarErro('');
+      const btn = document.getElementById(modo === 'criar' ? 'btn-criar' : 'btn-corrigir');
+      const textoOriginal = btn.textContent;
       const resDiv = document.getElementById('resultado');
       const conteudo = document.getElementById('conteudo-ficha');
 
-      const dados = {
-        ano: document.getElementById('ano').value,
-        tipo: document.getElementById('tipo').value,
-        disciplina: document.getElementById('disciplina').value.trim(),
-        tema: document.getElementById('tema').value.trim(),
-        adaptada: document.getElementById('adaptada').checked
-      };
+      let dados = { modo };
+      let ficheiro = null;
 
-      if (!dados.disciplina || !dados.tema) {
-        alert('Preenche a disciplina e o tema primeiro.');
-        return;
+      if (modo === 'criar') {
+        dados.ano = document.getElementById('ano').value;
+        dados.tipo = document.getElementById('tipo').value;
+        dados.disciplina = document.getElementById('disciplina').value.trim();
+        dados.escala = document.getElementById('escala').value;
+        dados.tema = document.getElementById('tema').value.trim();
+        dados.criterios = document.getElementById('criterios').checked;
+        dados.adaptada = document.getElementById('adaptada').checked;
+        ficheiro = document.getElementById('foto-manual').files[0];
+
+        if (!dados.disciplina || (!dados.tema && !ficheiro)) {
+          mostrarErro('Preenche a disciplina e o tema (ou anexa uma foto do manual).');
+          return;
+        }
+      } else {
+        dados.ano = document.getElementById('c-ano').value;
+        dados.escala = document.getElementById('c-escala').value;
+        dados.disciplina = document.getElementById('c-disciplina').value.trim();
+        dados.enunciado = document.getElementById('c-enunciado').value.trim();
+        dados.respostas = document.getElementById('c-respostas').value.trim();
+        ficheiro = document.getElementById('foto-teste').files[0];
+
+        if (!dados.respostas && !ficheiro) {
+          mostrarErro('Cola as respostas do aluno ou anexa uma foto do teste.');
+          return;
+        }
       }
 
       btn.disabled = true;
-      btn.textContent = 'A gerar ficha... (aguarda 5 segundos)';
+      btn.textContent = modo === 'criar' ? 'A gerar ficha...' : 'A corrigir teste...';
 
       try {
+        if (ficheiro) {
+          const img = await lerImagemReduzida(ficheiro);
+          dados.imagemBase64 = img.base64;
+          dados.imagemMime = img.mime;
+        }
+
         const resp = await fetch('/.netlify/functions/gerar', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-                              body: JSON.stringify(dados)
-                });
-                const data = await resp.json();
+          body: JSON.stringify(dados)
+        });
+        const data = await resp.json();
 
-                if (!resp.ok) {
-                    throw new Error(data.error || 'Erro ao gerar a ficha.');
-                }
-
-                conteudo.innerHTML = data.ficha || data.resultado || data.text || data.conteudo || JSON.stringify(data);
-                resDiv.style.display = 'block';
-            } catch (err) {
-                alert('Erro: ' + err.message);
-            } finally {
-                btn.disabled = false;
-                btn.textContent = 'Gerar Ficha em 1 Minuto';
-            }
+        if (!resp.ok) {
+          throw new Error(data.error || 'Erro ao comunicar com o servidor.');
         }
-    </script>
+
+        conteudo.innerHTML = data.ficha || data.html;
+        resDiv.style.display = 'block';
+        resDiv.scrollIntoView({ behavior: 'smooth' });
+      } catch (err) {
+        mostrarErro(err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = textoOriginal;
+      }
+    }
+
+    function descarregarWord() {
+      const htmlConteudo = document.getElementById('conteudo-ficha').innerHTML;
+      const doc = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+        <head><meta charset='utf-8'><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.5;}table{border-collapse:collapse;width:100%;}th,td{border:1px solid #999;padding:6px;}</style></head>
+        <body>${htmlConteudo}</body></html>`;
+      const blob = new Blob(['\ufeff', doc], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'documento-professor.doc';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+  </script>
 </body>
 </html>
-
