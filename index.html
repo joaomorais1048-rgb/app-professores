@@ -13,14 +13,17 @@
     h1 { font-size: 23px; margin-bottom: 4px; color: #0f172a; }
     .sub { color: #64748b; font-size: 14px; margin-bottom: 18px; }
 
-    /* Ecrã de Login (Google / Supabase) */
-    #auth-overlay { position: fixed; inset: 0; background: #f4f6f9; z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 20px; }
-    .auth-card { background: #fff; padding: 32px 24px; border-radius: 16px; box-shadow: 0 10px 28px rgba(0,0,0,0.08); text-align: center; max-width: 380px; width: 100%; }
-    .auth-card h2 { font-size: 24px; color: #0f172a; margin-bottom: 6px; }
-    .auth-card p { color: #64748b; font-size: 14px; margin-bottom: 24px; line-height: 1.5; }
+    /* Ecrãs de Login e Subscrição */
+    .overlay { position: fixed; inset: 0; background: #f4f6f9; z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .auth-card { background: #fff; padding: 32px 24px; border-radius: 16px; box-shadow: 0 10px 28px rgba(0,0,0,0.08); text-align: center; max-width: 400px; width: 100%; }
+    .auth-card h2 { font-size: 24px; color: #0f172a; margin-bottom: 8px; }
+    .auth-card p { color: #64748b; font-size: 14px; margin-bottom: 20px; line-height: 1.5; }
+    .paywall-email { font-size: 13px; color: #334155; background: #f1f5f9; padding: 8px 12px; border-radius: 8px; margin-bottom: 16px; word-break: break-all; }
     .btn-google { width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 16px; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; color: #0f172a; font-size: 15px; font-weight: 600; cursor: pointer; transition: background 0.15s; }
     .btn-google:hover { background: #f8fafc; }
     .btn-google:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-outline { width: 100%; margin-top: 10px; padding: 11px 16px; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; color: #334155; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .btn-outline:hover { background: #f8fafc; }
     .auth-erro { display: none; margin-top: 14px; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; padding: 10px 12px; border-radius: 8px; font-size: 13px; text-align: left; }
 
     /* Barra do utilizador autenticado */
@@ -103,7 +106,7 @@
 </head>
 <body>
   <!-- Ecrã de Login com Google (Supabase) -->
-  <div id="auth-overlay" class="no-print">
+  <div id="auth-overlay" class="overlay no-print">
     <div class="auth-card">
       <h2>HelloProf</h2>
       <p>Assistente de Professores (PT-PT).<br>Inicia sessão para criar e corrigir fichas.</p>
@@ -120,7 +123,19 @@
     </div>
   </div>
 
-  <!-- Aplicação principal (só aparece após login) -->
+  <!-- Ecrã de bloqueio quando não há subscrição ativa -->
+  <div id="paywall-overlay" class="overlay no-print" style="display: none;">
+    <div class="auth-card">
+      <h2>Subscrição necessária</h2>
+      <p>O acesso ao HelloProf está reservado a contas com plano ativo.</p>
+      <div id="paywall-email" class="paywall-email"></div>
+      <div id="paywall-msg" class="auth-erro"></div>
+      <button id="btn-verificar-plano" class="btn-main" type="button">Verificar novamente</button>
+      <button id="btn-paywall-logout" class="btn-outline" type="button">Sair</button>
+    </div>
+  </div>
+
+  <!-- Aplicação principal (só aparece após login e subscrição ativa) -->
   <div id="app-container" class="container" style="display: none;">
     <div id="user-bar" class="user-bar no-print">
       <div class="user-info">
@@ -240,274 +255,4 @@
     <div id="resultado" class="card">
       <div class="acoes no-print">
         <button id="btn-pdf" class="btn-sec btn-pdf" onclick="descarregarPDF()">Descarregar PDF</button>
-        <button class="btn-sec btn-word" onclick="descarregarWord()">Descarregar Word (.doc)</button>
-        <button class="btn-sec" onclick="window.print()">Imprimir</button>
-      </div>
-      <div class="aviso-revisao no-print">
-        Nota: revê sempre as respostas e cotações geradas antes de distribuir aos alunos.
-      </div>
-      <div id="conteudo-ficha"></div>
-    </div>
-  </div>
-
-  <!-- Supabase Auth JS -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>
-    function mudarTab(tab) {
-      document.getElementById('painel-criar').classList.toggle('oculto', tab !== 'criar');
-      document.getElementById('painel-corrigir').classList.toggle('oculto', tab !== 'corrigir');
-      document.getElementById('tab-criar').classList.toggle('ativa', tab === 'criar');
-      document.getElementById('tab-corrigir').classList.toggle('ativa', tab === 'corrigir');
-      mostrarErro('');
-    }
-
-    function mostrarErro(msg) {
-      const box = document.getElementById('erro-box');
-      if (!msg) { box.style.display = 'none'; box.textContent = ''; return; }
-      box.textContent = msg;
-      box.style.display = 'block';
-    }
-
-    function lerImagemReduzida(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          const img = new Image();
-          img.onload = () => {
-            const max = 1200;
-            let w = img.width, h = img.height;
-            if (w > max || h > max) {
-              if (w > h) { h = Math.round(h * max / w); w = max; }
-              else { w = Math.round(w * max / h); h = max; }
-            }
-            const canvas = document.createElement('canvas');
-            canvas.width = w; canvas.height = h;
-            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-            const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
-            resolve({ base64: dataUrl.split(',')[1], mime: 'image/jpeg' });
-          };
-          img.onerror = reject;
-          img.src = e.target.result;
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
-
-    function embrulharTabelas(container) {
-      container.querySelectorAll('table').forEach((tabela) => {
-        if (tabela.parentNode.classList && tabela.parentNode.classList.contains('table-wrap')) return;
-        const wrap = document.createElement('div');
-        wrap.className = 'table-wrap';
-        tabela.parentNode.insertBefore(wrap, tabela);
-        wrap.appendChild(tabela);
-      });
-    }
-
-    async function enviarPedido(modo) {
-      mostrarErro('');
-      const btn = document.getElementById(modo === 'criar' ? 'btn-criar' : 'btn-corrigir');
-      const textoOriginal = btn.textContent;
-      const resDiv = document.getElementById('resultado');
-      const conteudo = document.getElementById('conteudo-ficha');
-
-      let dados = { modo };
-      let ficheiro = null;
-
-      if (modo === 'criar') {
-        dados.ano = document.getElementById('ano').value;
-        dados.tipo = document.getElementById('tipo').value;
-        dados.disciplina = document.getElementById('disciplina').value.trim();
-        dados.escala = document.getElementById('escala').value;
-        dados.tema = document.getElementById('tema').value.trim();
-        dados.criterios = document.getElementById('criterios').checked;
-        dados.adaptada = document.getElementById('adaptada').checked;
-        ficheiro = document.getElementById('foto-manual').files[0];
-
-        if (!dados.disciplina || (!dados.tema && !ficheiro)) {
-          mostrarErro('Preenche a disciplina e o tema (ou anexa uma foto do manual).');
-          return;
-        }
-      } else {
-        dados.ano = document.getElementById('c-ano').value;
-        dados.escala = document.getElementById('c-escala').value;
-        dados.disciplina = document.getElementById('c-disciplina').value.trim();
-        dados.enunciado = document.getElementById('c-enunciado').value.trim();
-        dados.respostas = document.getElementById('c-respostas').value.trim();
-        ficheiro = document.getElementById('foto-teste').files[0];
-
-        if (!dados.respostas && !ficheiro) {
-          mostrarErro('Cola as respostas do aluno ou anexa uma foto do teste.');
-          return;
-        }
-      }
-
-      btn.disabled = true;
-      btn.textContent = modo === 'criar' ? 'A gerar ficha...' : 'A corrigir teste...';
-
-      try {
-        if (ficheiro) {
-          const img = await lerImagemReduzida(ficheiro);
-          dados.imagemBase64 = img.base64;
-          dados.imagemMime = img.mime;
-        }
-
-        const resp = await fetch('/.netlify/functions/gerar', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(dados)
-        });
-        const data = await resp.json();
-
-        if (!resp.ok) {
-          throw new Error(data.error || 'Erro ao comunicar com o servidor.');
-        }
-
-        conteudo.innerHTML = data.ficha || data.html;
-        embrulharTabelas(conteudo);
-        resDiv.style.display = 'block';
-        resDiv.scrollIntoView({ behavior: 'smooth' });
-      } catch (err) {
-        mostrarErro(err.message);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = textoOriginal;
-      }
-    }
-
-    async function descarregarPDF() {
-      const btn = document.getElementById('btn-pdf');
-      const textoOriginal = btn.textContent;
-      const conteudo = document.getElementById('conteudo-ficha');
-
-      if (typeof html2pdf === 'undefined') {
-        window.print();
-        return;
-      }
-
-      btn.disabled = true;
-      btn.textContent = 'A gerar PDF...';
-
-      const clone = document.createElement('div');
-      clone.className = 'pdf-doc';
-      clone.innerHTML = conteudo.innerHTML;
-
-      try {
-        await html2pdf().set({
-          margin: [12, 12, 12, 12],
-          filename: 'documento-professor.pdf',
-          image: { type: 'jpeg', quality: 0.96 },
-          html2canvas: { scale: 2, useCORS: true, windowWidth: 800 },
-          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-          pagebreak: { mode: ['css', 'legacy'] }
-        }).from(clone).save();
-      } catch (err) {
-        window.print();
-      } finally {
-        btn.disabled = false;
-        btn.textContent = textoOriginal;
-      }
-    }
-
-    function descarregarWord() {
-      const htmlConteudo = document.getElementById('conteudo-ficha').innerHTML;
-      const doc = `
-        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
-        <head><meta charset='utf-8'><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.5;}table{border-collapse:collapse;width:100%;}th,td{border:1px solid #999;padding:6px;vertical-align:top;}</style></head>
-        <body>${htmlConteudo}</body></html>`;
-      const blob = new Blob(['\ufeff', doc], { type: 'application/msword' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'documento-professor.doc';
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    // --- Autenticação Google com Supabase ---
-    const overlay = document.getElementById('auth-overlay');
-    const appContainer = document.getElementById('app-container');
-    const userBar = document.getElementById('user-bar');
-    const userEmail = document.getElementById('user-email');
-    const authErro = document.getElementById('auth-erro');
-    const btnGoogle = document.getElementById('btn-google-login');
-    const btnGoogleText = document.getElementById('btn-google-text');
-
-    function mostrarErroAuth(msg) {
-      if (!msg) { authErro.style.display = 'none'; authErro.textContent = ''; return; }
-      authErro.textContent = msg;
-      authErro.style.display = 'block';
-    }
-
-    function atualizarUI(session) {
-      if (session && session.user) {
-        overlay.style.display = 'none';
-        appContainer.style.display = 'block';
-        userBar.style.display = 'flex';
-        userEmail.textContent = session.user.email || 'Utilizador';
-        mostrarErroAuth('');
-      } else {
-        overlay.style.display = 'flex';
-        appContainer.style.display = 'none';
-        userBar.style.display = 'none';
-        btnGoogle.disabled = false;
-        btnGoogleText.textContent = 'Entrar com Google';
-      }
-    }
-
-    if (!window.supabase || !window.supabase.createClient) {
-      mostrarErroAuth('Não foi possível carregar o módulo de autenticação. Recarrega a página.');
-    } else {
-      const supabaseClient = window.supabase.createClient(
-        'https://byhgsevckqbzgozajvpt.supabase.co',
-        'sb_publishable_terXyzfAJPpiqhogvFcB0A_IsUgLU7R'
-      );
-
-      supabaseClient.auth.getSession().then(({ data, error }) => {
-        if (error) {
-          mostrarErroAuth('Não foi possível verificar a sessão: ' + error.message);
-          atualizarUI(null);
-          return;
-        }
-        atualizarUI(data.session);
-      }).catch(() => {
-        atualizarUI(null);
-      });
-
-      supabaseClient.auth.onAuthStateChange((_event, session) => {
-        atualizarUI(session);
-      });
-
-      btnGoogle.addEventListener('click', async () => {
-        mostrarErroAuth('');
-        btnGoogle.disabled = true;
-        btnGoogleText.textContent = 'A redirecionar...';
-        try {
-          const { error } = await supabaseClient.auth.signInWithOAuth({
-            provider: 'google',
-            options: { redirectTo: window.location.origin }
-          });
-          if (error) {
-            mostrarErroAuth('Erro ao iniciar sessão: ' + error.message);
-            btnGoogle.disabled = false;
-            btnGoogleText.textContent = 'Entrar com Google';
-          }
-        } catch (err) {
-          mostrarErroAuth('Erro ao iniciar sessão: ' + (err.message || err));
-          btnGoogle.disabled = false;
-          btnGoogleText.textContent = 'Entrar com Google';
-        }
-      });
-
-      document.getElementById('btn-logout').addEventListener('click', async () => {
-        const { error } = await supabaseClient.auth.signOut();
-        if (error) {
-          mostrarErro('Erro ao terminar sessão: ' + error.message);
-        } else {
-          atualizarUI(null);
-        }
-      });
-    }
-  </script>
-</body>
-</html>
+        <button class="btn-sec btn-word" onclick="descar
