@@ -1,10 +1,97 @@
+const SUPABASE_URL = process.env.SUPABASE_URL || 'https://byhgsevckqbzgozajvpt.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = process.env.SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_terXyzfAJPpiqhogvFcB0A_IsUgLU7R';
+
+function responderJson(statusCode, payload) {
+  return {
+    statusCode,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  };
+}
+
 exports.handler = async (event) => {
   if (event.httpMethod !== 'POST') {
     return { statusCode: 405, body: 'Method Not Allowed' };
   }
 
   try {
-    const body = JSON.parse(event.body);
+    // 1. Validar token de sessão do utilizador (Login Google / Supabase)
+    const headers = event.headers || {};
+    const authHeader = headers.authorization || headers.Authorization || '';
+    const match = authHeader.match(/^Bearer\s+(.+)$/i);
+    const accessToken = match ? match[1].trim() : '';
+
+    if (!accessToken) {
+      return responderJson(401, {
+        error: 'Precisas de iniciar sessão para usar a app.'
+      });
+    }
+
+    const userResp = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
+      method: 'GET',
+      headers: {
+        apikey: SUPABASE_PUBLISHABLE_KEY,
+        Authorization: `Bearer ${accessToken}`
+      }
+    });
+
+    if (!userResp.ok) {
+      return responderJson(401, {
+        error: 'Sessão inválida ou expirada. Termina sessão e volta a entrar.'
+      });
+    }
+
+    const user = await userResp.json();
+    if (!user || !user.id) {
+      return responderJson(401, {
+        error: 'Sessão inválida. Volta a iniciar sessão.'
+      });
+    }
+
+    // 2. Verificar se o utilizador tem subscrição ativa (protegida por RLS)
+    const subResp = await fetch(
+      `${SUPABASE_URL}/rest/v1/subscricoes?user_id=eq.${encodeURIComponent(user.id)}&select=ativo,plano_ate&limit=1`,
+      {
+        method: 'GET',
+        headers: {
+          apikey: SUPABASE_PUBLISHABLE_KEY,
+          Authorization: `Bearer ${accessToken}`
+        }
+      }
+    );
+
+    if (!subResp.ok) {
+      return responderJson(500, {
+        error: 'Não foi possível verificar a subscrição. Tenta novamente.'
+      });
+    }
+
+    const subscricoes = await subResp.json();
+    const sub = Array.isArray(subscricoes) ? subscricoes[0] : null;
+
+    if (!sub || sub.ativo !== true) {
+      return responderJson(403, {
+        error: 'Acesso reservado a subscritores ativos. Ativa um plano para continuar.'
+      });
+    }
+
+    if (sub.plano_ate) {
+      const validade = new Date(sub.plano_ate).getTime();
+      if (!Number.isFinite(validade) || validade <= Date.now()) {
+        return responderJson(403, {
+          error: 'A tua subscrição expirou. Renova para continuar a usar a app.'
+        });
+      }
+    }
+
+    // 3. Processar o pedido normalmente
+    let body;
+    try {
+      body = JSON.parse(event.body || '{}');
+    } catch (_) {
+      return responderJson(400, { error: 'Pedido inválido.' });
+    }
+
     const {
       modo = 'criar',
       ano,
@@ -22,10 +109,9 @@ exports.handler = async (event) => {
 
     const apiKey = process.env.GEMINI_API_KEY;
     if (!apiKey) {
-      return {
-        statusCode: 500,
-        body: JSON.stringify({ error: 'Chave GEMINI_API_KEY não configurada no Netlify.' })
-      };
+      return responderJson(500, {
+        error: 'Chave GEMINI_API_KEY não configurada no Netlify.'
+      });
     }
 
     let prompt = '';
@@ -96,25 +182,17 @@ ${adaptada ? '- Inclui também uma secção separada com "Versão Adaptada" (lin
     }
 
     if (!texto) {
-      return {
-        statusCode: 503,
-        body: JSON.stringify({
-          error: 'Os servidores de IA estão temporariamente ocupados. Tenta novamente dentro de alguns segundos.'
-        })
-      };
+      return responderJson(503, {
+        error: 'Os servidores de IA estão temporariamente ocupados. Tenta novamente dentro de alguns segundos.'
+      });
     }
 
     const htmlLimpo = texto.replace(/```html|```/g, '').trim();
 
-    return {
-      statusCode: 200,
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ficha: htmlLimpo, html: htmlLimpo })
-    };
+    return responderJson(200, { ficha: htmlLimpo, html: htmlLimpo });
   } catch (err) {
-    return {
-      statusCode: 500,
-      body: JSON.stringify({ error: 'Ocorreu um erro inesperado. Tenta novamente.' })
-    };
+    return responderJson(500, {
+      error: 'Ocorreu um erro inesperado. Tenta novamente.'
+    });
   }
 };
