@@ -255,4 +255,393 @@
     <div id="resultado" class="card">
       <div class="acoes no-print">
         <button id="btn-pdf" class="btn-sec btn-pdf" onclick="descarregarPDF()">Descarregar PDF</button>
-        <button class="btn-sec btn-word" onclick="descar
+                <button class="btn-sec btn-word" onclick="descarregarWord()">Descarregar Word (.doc)</button>
+        <button class="btn-sec" onclick="window.print()">Imprimir</button>
+      </div>
+      <div class="aviso-revisao no-print">
+        Nota: revê sempre as respostas e cotações geradas antes de distribuir aos alunos.
+      </div>
+      <div id="conteudo-ficha"></div>
+    </div>
+  </div>
+
+  <!-- Supabase Auth JS -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    let supabaseClient = null;
+    let sessaoAtual = null;
+
+    function mudarTab(tab) {
+      document.getElementById('painel-criar').classList.toggle('oculto', tab !== 'criar');
+      document.getElementById('painel-corrigir').classList.toggle('oculto', tab !== 'corrigir');
+      document.getElementById('tab-criar').classList.toggle('ativa', tab === 'criar');
+      document.getElementById('tab-corrigir').classList.toggle('ativa', tab === 'corrigir');
+      mostrarErro('');
+    }
+
+    function mostrarErro(msg) {
+      const box = document.getElementById('erro-box');
+      if (!msg) { box.style.display = 'none'; box.textContent = ''; return; }
+      box.textContent = msg;
+      box.style.display = 'block';
+    }
+
+    function lerImagemReduzida(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const max = 1200;
+            let w = img.width, h = img.height;
+            if (w > max || h > max) {
+              if (w > h) { h = Math.round(h * max / w); w = max; }
+              else { w = Math.round(w * max / h); h = max; }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+            resolve({ base64: dataUrl.split(',')[1], mime: 'image/jpeg' });
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function embrulharTabelas(container) {
+      container.querySelectorAll('table').forEach((tabela) => {
+        if (tabela.parentNode.classList && tabela.parentNode.classList.contains('table-wrap')) return;
+        const wrap = document.createElement('div');
+        wrap.className = 'table-wrap';
+        tabela.parentNode.insertBefore(wrap, tabela);
+        wrap.appendChild(tabela);
+      });
+    }
+
+    async function enviarPedido(modo) {
+      mostrarErro('');
+      const btn = document.getElementById(modo === 'criar' ? 'btn-criar' : 'btn-corrigir');
+      const textoOriginal = btn.textContent;
+      const resDiv = document.getElementById('resultado');
+      const conteudo = document.getElementById('conteudo-ficha');
+
+      let dados = { modo };
+      let ficheiro = null;
+
+      if (modo === 'criar') {
+        dados.ano = document.getElementById('ano').value;
+        dados.tipo = document.getElementById('tipo').value;
+        dados.disciplina = document.getElementById('disciplina').value.trim();
+        dados.escala = document.getElementById('escala').value;
+        dados.tema = document.getElementById('tema').value.trim();
+        dados.criterios = document.getElementById('criterios').checked;
+        dados.adaptada = document.getElementById('adaptada').checked;
+        ficheiro = document.getElementById('foto-manual').files[0];
+
+        if (!dados.disciplina || (!dados.tema && !ficheiro)) {
+          mostrarErro('Preenche a disciplina e o tema (ou anexa uma foto do manual).');
+          return;
+        }
+      } else {
+        dados.ano = document.getElementById('c-ano').value;
+        dados.escala = document.getElementById('c-escala').value;
+        dados.disciplina = document.getElementById('c-disciplina').value.trim();
+        dados.enunciado = document.getElementById('c-enunciado').value.trim();
+        dados.respostas = document.getElementById('c-respostas').value.trim();
+        ficheiro = document.getElementById('foto-teste').files[0];
+
+        if (!dados.respostas && !ficheiro) {
+          mostrarErro('Cola as respostas do aluno ou anexa uma foto do teste.');
+          return;
+        }
+      }
+
+      if (!supabaseClient) {
+        mostrarErro('Módulo de autenticação indisponível. Recarrega a página.');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = modo === 'criar' ? 'A gerar ficha...' : 'A corrigir teste...';
+
+      try {
+        const { data: sessData, error: sessError } = await supabaseClient.auth.getSession();
+        const session = sessData ? sessData.session : null;
+        if (sessError || !session || !session.access_token) {
+          mostrarLogin();
+          throw new Error('Sessão expirada. Volta a iniciar sessão.');
+        }
+
+        if (ficheiro) {
+          const img = await lerImagemReduzida(ficheiro);
+          dados.imagemBase64 = img.base64;
+          dados.imagemMime = img.mime;
+        }
+
+        const resp = await fetch('/.netlify/functions/gerar', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + session.access_token
+          },
+          body: JSON.stringify(dados)
+        });
+        const data = await resp.json().catch(() => ({}));
+
+        if (!resp.ok) {
+          if (resp.status === 401) {
+            mostrarLogin();
+          } else if (resp.status === 403) {
+            mostrarPaywall(session, data.error || 'Acesso reservado a subscritores ativos.');
+          }
+          throw new Error(data.error || 'Erro ao comunicar com o servidor.');
+        }
+
+        conteudo.innerHTML = data.ficha || data.html;
+        embrulharTabelas(conteudo);
+        resDiv.style.display = 'block';
+        resDiv.scrollIntoView({ behavior: 'smooth' });
+      } catch (err) {
+        mostrarErro(err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = textoOriginal;
+      }
+    }
+
+    async function descarregarPDF() {
+      const btn = document.getElementById('btn-pdf');
+      const textoOriginal = btn.textContent;
+      const conteudo = document.getElementById('conteudo-ficha');
+
+      if (typeof html2pdf === 'undefined') {
+        window.print();
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'A gerar PDF...';
+
+      const clone = document.createElement('div');
+      clone.className = 'pdf-doc';
+      clone.innerHTML = conteudo.innerHTML;
+
+      try {
+        await html2pdf().set({
+          margin: [12, 12, 12, 12],
+          filename: 'documento-professor.pdf',
+          image: { type: 'jpeg', quality: 0.96 },
+          html2canvas: { scale: 2, useCORS: true, windowWidth: 800 },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+          pagebreak: { mode: ['css', 'legacy'] }
+        }).from(clone).save();
+      } catch (err) {
+        window.print();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = textoOriginal;
+      }
+    }
+
+    function descarregarWord() {
+      const htmlConteudo = document.getElementById('conteudo-ficha').innerHTML;
+      const doc = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+        <head><meta charset='utf-8'><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.5;}table{border-collapse:collapse;width:100%;}th,td{border:1px solid #999;padding:6px;vertical-align:top;}</style></head>
+        <body>${htmlConteudo}</body></html>`;
+      const blob = new Blob(['\ufeff', doc], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'documento-professor.doc';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // --- Autenticação Google e verificação de subscrição (Supabase) ---
+    const overlay = document.getElementById('auth-overlay');
+    const paywallOverlay = document.getElementById('paywall-overlay');
+    const paywallEmail = document.getElementById('paywall-email');
+    const paywallMsg = document.getElementById('paywall-msg');
+    const btnVerificarPlano = document.getElementById('btn-verificar-plano');
+    const appContainer = document.getElementById('app-container');
+    const userBar = document.getElementById('user-bar');
+    const userEmail = document.getElementById('user-email');
+    const authErro = document.getElementById('auth-erro');
+    const btnGoogle = document.getElementById('btn-google-login');
+    const btnGoogleText = document.getElementById('btn-google-text');
+
+    function mostrarErroAuth(msg) {
+      if (!msg) { authErro.style.display = 'none'; authErro.textContent = ''; return; }
+      authErro.textContent = msg;
+      authErro.style.display = 'block';
+    }
+
+    function mostrarLogin() {
+      sessaoAtual = null;
+      overlay.style.display = 'flex';
+      paywallOverlay.style.display = 'none';
+      appContainer.style.display = 'none';
+      userBar.style.display = 'none';
+      document.getElementById('resultado').style.display = 'none';
+      document.getElementById('conteudo-ficha').innerHTML = '';
+      mostrarErro('');
+      btnGoogle.disabled = false;
+      btnGoogleText.textContent = 'Entrar com Google';
+    }
+
+    function mostrarPaywall(session, msg) {
+      overlay.style.display = 'none';
+      appContainer.style.display = 'none';
+      userBar.style.display = 'none';
+      paywallOverlay.style.display = 'flex';
+      paywallEmail.textContent = session && session.user ? (session.user.email || 'Utilizador') : '';
+      if (msg) {
+        paywallMsg.textContent = msg;
+        paywallMsg.style.display = 'block';
+      } else {
+        paywallMsg.style.display = 'none';
+        paywallMsg.textContent = '';
+      }
+    }
+
+    function mostrarApp(session) {
+      overlay.style.display = 'none';
+      paywallOverlay.style.display = 'none';
+      appContainer.style.display = 'block';
+      userBar.style.display = 'flex';
+      userEmail.textContent = session.user.email || 'Utilizador';
+      mostrarErroAuth('');
+    }
+
+    async function verificarSubscricao(session) {
+      if (!session || !session.user) {
+        mostrarLogin();
+        return;
+      }
+      sessaoAtual = session;
+      const userId = session.user.id;
+
+      try {
+        const { data: sub, error } = await supabaseClient
+          .from('subscricoes')
+          .select('ativo, plano_ate')
+          .eq('user_id', userId)
+          .maybeSingle();
+
+        if (!sessaoAtual || !sessaoAtual.user || sessaoAtual.user.id !== userId) return;
+
+        if (error) {
+          mostrarPaywall(session, 'Não foi possível verificar o plano: ' + error.message);
+          return;
+        }
+
+        const ativo = sub && sub.ativo === true;
+        const dentroDaValidade = !sub || !sub.plano_ate || new Date(sub.plano_ate).getTime() > Date.now();
+
+        if (ativo && dentroDaValidade) {
+          mostrarApp(session);
+        } else if (ativo && !dentroDaValidade) {
+          mostrarPaywall(session, 'A tua subscrição expirou. Renova para continuar a usar a app.');
+        } else {
+          mostrarPaywall(session, '');
+        }
+      } catch (err) {
+        if (!sessaoAtual || !sessaoAtual.user || sessaoAtual.user.id !== userId) return;
+        mostrarPaywall(session, 'Erro ao verificar subscrição. Tenta novamente.');
+      }
+    }
+
+    async function terminarSessao() {
+      if (!supabaseClient) return;
+      const { error } = await supabaseClient.auth.signOut();
+      if (error) {
+        mostrarErro('Erro ao terminar sessão: ' + error.message);
+        return;
+      }
+      mostrarLogin();
+    }
+
+    if (!window.supabase || !window.supabase.createClient) {
+      mostrarErroAuth('Não foi possível carregar o módulo de autenticação. Recarrega a página.');
+    } else {
+      supabaseClient = window.supabase.createClient(
+        'https://byhgsevckqbzgozajvpt.supabase.co',
+        'sb_publishable_terXyzfAJPpiqhogvFcB0A_IsUgLU7R'
+      );
+
+      supabaseClient.auth.getSession().then(({ data, error }) => {
+        if (error) {
+          mostrarErroAuth('Não foi possível verificar a sessão: ' + error.message);
+          mostrarLogin();
+          return;
+        }
+        if (data && data.session) {
+          verificarSubscricao(data.session);
+        } else {
+          mostrarLogin();
+        }
+      }).catch(() => {
+        mostrarLogin();
+      });
+
+      supabaseClient.auth.onAuthStateChange((_event, session) => {
+        if (!session || !session.user) {
+          mostrarLogin();
+          return;
+        }
+        sessaoAtual = session;
+        setTimeout(() => {
+          if (sessaoAtual && sessaoAtual.user && sessaoAtual.user.id === session.user.id) {
+            verificarSubscricao(session);
+          }
+        }, 0);
+      });
+
+      btnGoogle.addEventListener('click', async () => {
+        mostrarErroAuth('');
+        btnGoogle.disabled = true;
+        btnGoogleText.textContent = 'A redirecionar...';
+        try {
+          const { error } = await supabaseClient.auth.signInWithOAuth({
+            provider: 'google',
+            options: { redirectTo: window.location.origin }
+          });
+          if (error) {
+            mostrarErroAuth('Erro ao iniciar sessão: ' + error.message);
+            btnGoogle.disabled = false;
+            btnGoogleText.textContent = 'Entrar com Google';
+          }
+        } catch (err) {
+          mostrarErroAuth('Erro ao iniciar sessão: ' + (err.message || err));
+          btnGoogle.disabled = false;
+          btnGoogleText.textContent = 'Entrar com Google';
+        }
+      });
+
+      btnVerificarPlano.addEventListener('click', async () => {
+        btnVerificarPlano.disabled = true;
+        btnVerificarPlano.textContent = 'A verificar...';
+        try {
+          const { data } = await supabaseClient.auth.getSession();
+          if (data && data.session) {
+            await verificarSubscricao(data.session);
+          } else {
+            mostrarLogin();
+          }
+        } finally {
+          btnVerificarPlano.disabled = false;
+          btnVerificarPlano.textContent = 'Verificar novamente';
+        }
+      });
+
+      document.getElementById('btn-logout').addEventListener('click', terminarSessao);
+      document.getElementById('btn-paywall-logout').addEventListener('click', terminarSessao);
+    }
+  </script>
+</body>
+</html>
