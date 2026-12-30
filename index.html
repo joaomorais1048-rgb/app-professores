@@ -13,6 +13,24 @@
     h1 { font-size: 23px; margin-bottom: 4px; color: #0f172a; }
     .sub { color: #64748b; font-size: 14px; margin-bottom: 18px; }
 
+    /* Ecrã de Login (Google / Supabase) */
+    #auth-overlay { position: fixed; inset: 0; background: #f4f6f9; z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .auth-card { background: #fff; padding: 32px 24px; border-radius: 16px; box-shadow: 0 10px 28px rgba(0,0,0,0.08); text-align: center; max-width: 380px; width: 100%; }
+    .auth-card h2 { font-size: 24px; color: #0f172a; margin-bottom: 6px; }
+    .auth-card p { color: #64748b; font-size: 14px; margin-bottom: 24px; line-height: 1.5; }
+    .btn-google { width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 16px; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; color: #0f172a; font-size: 15px; font-weight: 600; cursor: pointer; transition: background 0.15s; }
+    .btn-google:hover { background: #f8fafc; }
+    .btn-google:disabled { opacity: 0.6; cursor: not-allowed; }
+    .auth-erro { display: none; margin-top: 14px; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; padding: 10px 12px; border-radius: 8px; font-size: 13px; text-align: left; }
+
+    /* Barra do utilizador autenticado */
+    .user-bar { display: none; align-items: center; justify-content: space-between; gap: 10px; background: #fff; padding: 10px 14px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); margin-bottom: 12px; font-size: 13px; }
+    .user-info { display: flex; align-items: center; gap: 8px; min-width: 0; color: #334155; font-weight: 500; }
+    .user-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; flex-shrink: 0; }
+    #user-email { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .btn-logout { flex-shrink: 0; border: none; background: #fee2e2; color: #b91c1c; padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: 600; }
+    .btn-logout:hover { background: #fecaca; }
+
     .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: #e2e8f0; padding: 4px; border-radius: 12px; margin-bottom: 20px; }
     .tab { background: transparent; color: #475569; padding: 10px; font-size: 14px; font-weight: 700; border: none; border-radius: 9px; cursor: pointer; }
     .tab.ativa { background: #fff; color: #2563eb; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
@@ -84,7 +102,34 @@
   </style>
 </head>
 <body>
-  <div class="container">
+  <!-- Ecrã de Login com Google (Supabase) -->
+  <div id="auth-overlay" class="no-print">
+    <div class="auth-card">
+      <h2>HelloProf</h2>
+      <p>Assistente de Professores (PT-PT).<br>Inicia sessão para criar e corrigir fichas.</p>
+      <button id="btn-google-login" class="btn-google" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+        </svg>
+        <span id="btn-google-text">Entrar com Google</span>
+      </button>
+      <div id="auth-erro" class="auth-erro"></div>
+    </div>
+  </div>
+
+  <!-- Aplicação principal (só aparece após login) -->
+  <div id="app-container" class="container" style="display: none;">
+    <div id="user-bar" class="user-bar no-print">
+      <div class="user-info">
+        <span class="user-dot"></span>
+        <span id="user-email"></span>
+      </div>
+      <button id="btn-logout" class="btn-logout" type="button">Sair</button>
+    </div>
+
     <div class="card no-print">
       <h1>Assistente de Professores (PT-PT)</h1>
       <p class="sub">Alinhado com as Aprendizagens Essenciais • Criar e Corrigir em 1 minuto</p>
@@ -205,6 +250,8 @@
     </div>
   </div>
 
+  <!-- Supabase Auth JS -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     function mudarTab(tab) {
       document.getElementById('painel-criar').classList.toggle('oculto', tab !== 'criar');
@@ -375,6 +422,91 @@
       a.download = 'documento-professor.doc';
       a.click();
       URL.revokeObjectURL(url);
+    }
+
+    // --- Autenticação Google com Supabase ---
+    const overlay = document.getElementById('auth-overlay');
+    const appContainer = document.getElementById('app-container');
+    const userBar = document.getElementById('user-bar');
+    const userEmail = document.getElementById('user-email');
+    const authErro = document.getElementById('auth-erro');
+    const btnGoogle = document.getElementById('btn-google-login');
+    const btnGoogleText = document.getElementById('btn-google-text');
+
+    function mostrarErroAuth(msg) {
+      if (!msg) { authErro.style.display = 'none'; authErro.textContent = ''; return; }
+      authErro.textContent = msg;
+      authErro.style.display = 'block';
+    }
+
+    function atualizarUI(session) {
+      if (session && session.user) {
+        overlay.style.display = 'none';
+        appContainer.style.display = 'block';
+        userBar.style.display = 'flex';
+        userEmail.textContent = session.user.email || 'Utilizador';
+        mostrarErroAuth('');
+      } else {
+        overlay.style.display = 'flex';
+        appContainer.style.display = 'none';
+        userBar.style.display = 'none';
+        btnGoogle.disabled = false;
+        btnGoogleText.textContent = 'Entrar com Google';
+      }
+    }
+
+    if (!window.supabase || !window.supabase.createClient) {
+      mostrarErroAuth('Não foi possível carregar o módulo de autenticação. Recarrega a página.');
+    } else {
+      const supabaseClient = window.supabase.createClient(
+        'https://byhgsevckqbzgozajvpt.supabase.co',
+        'sb_publishable_terXyzfAJPpiqhogvFcB0A_IsUgLU7R'
+      );
+
+      supabaseClient.auth.getSession().then(({ data, error }) => {
+        if (error) {
+          mostrarErroAuth('Não foi possível verificar a sessão: ' + error.message);
+          atualizarUI(null);
+          return;
+        }
+        atualizarUI(data.session);
+      }).catch(() => {
+        atualizarUI(null);
+      });
+
+      supabaseClient.auth.onAuthStateChange((_event, session) => {
+        atualizarUI(session);
+      });
+
+      btnGoogle.addEventListener('click', async () => {
+        mostrarErroAuth('');
+        btnGoogle.disabled = true;
+        btnGoogleText.textContent = 'A redirecionar...';
+        try {
+          const { error } = await supabaseClient.auth.signInWithOAuth({
+            provider: 'google',
+            options: { redirectTo: window.location.origin }
+          });
+          if (error) {
+            mostrarErroAuth('Erro ao iniciar sessão: ' + error.message);
+            btnGoogle.disabled = false;
+            btnGoogleText.textContent = 'Entrar com Google';
+          }
+        } catch (err) {
+          mostrarErroAuth('Erro ao iniciar sessão: ' + (err.message || err));
+          btnGoogle.disabled = false;
+          btnGoogleText.textContent = 'Entrar com Google';
+        }
+      });
+
+      document.getElementById('btn-logout').addEventListener('click', async () => {
+        const { error } = await supabaseClient.auth.signOut();
+        if (error) {
+          mostrarErro('Erro ao terminar sessão: ' + error.message);
+        } else {
+          atualizarUI(null);
+        }
+      });
     }
   </script>
 </body>
