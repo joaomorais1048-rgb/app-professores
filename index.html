@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TurmaCerta — o registo diário do professor</title>
+  <title>Professor Prático — o registo diário do professor</title>
   <meta name="description" content="Regista comportamento, evolução e ocorrências dos teus alunos em segundos e consulta anos e períodos anteriores. Fichas e testes incluídos.">
   <meta name="theme-color" content="#2f5d50">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='3' width='22' height='26' rx='3' fill='%232f5d50'/%3E%3Cpath d='M10 3v26' stroke='%23f6f3ec' stroke-width='2'/%3E%3Cpath d='M14 11h9M14 16h9M14 21h6' stroke='%23f6f3ec' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -140,6 +140,7 @@
     .btn-sec:hover { opacity: .92; }
     .aviso-revisao { font-size: 13px; color: var(--tinta-2); background: var(--papel); border: 1px solid var(--linha); padding: 8px 10px; border-radius: 8px; margin-bottom: 16px; }
 
+    .guardar-nota { border-top: 1px solid var(--linha); margin-top: 20px; padding-top: 16px; }
     #resultado { display: none; line-height: 1.6; }
     #conteudo-ficha { max-width: 100%; overflow-wrap: break-word; }
     #conteudo-ficha h2, #conteudo-ficha h3 { margin: 16px 0 8px; }
@@ -243,7 +244,7 @@
   <!-- Ecrã de entrada -->
   <div id="auth-overlay" class="overlay no-print">
     <div class="auth-card">
-      <span class="marca"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="3" width="22" height="26" rx="3" fill="#2f5d50"/><path d="M10 3v26" stroke="#f6f3ec" stroke-width="2"/><path d="M14 11h9M14 16h9M14 21h6" stroke="#f6f3ec" stroke-width="2" stroke-linecap="round"/></svg>TurmaCerta</span>
+      <span class="marca"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="3" width="22" height="26" rx="3" fill="#2f5d50"/><path d="M10 3v26" stroke="#f6f3ec" stroke-width="2"/><path d="M14 11h9M14 16h9M14 21h6" stroke="#f6f3ec" stroke-width="2" stroke-linecap="round"/></svg>Professor Prático</span>
       <h2>O registo diário das tuas turmas, sempre à mão.</h2>
       <p>Anota comportamento, evolução e ocorrências em segundos. No fim do período, o resumo para o conselho de turma já está feito.</p>
       <button id="btn-google-login" class="btn-google" type="button">
@@ -263,7 +264,7 @@
   <!-- Ecrã de subscrição -->
   <div id="paywall-overlay" class="overlay no-print" style="display: none;">
     <div class="auth-card">
-      <span class="marca"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="3" width="22" height="26" rx="3" fill="#2f5d50"/><path d="M10 3v26" stroke="#f6f3ec" stroke-width="2"/><path d="M14 11h9M14 16h9M14 21h6" stroke="#f6f3ec" stroke-width="2" stroke-linecap="round"/></svg>TurmaCerta</span>
+      <span class="marca"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="3" width="22" height="26" rx="3" fill="#2f5d50"/><path d="M10 3v26" stroke="#f6f3ec" stroke-width="2"/><path d="M14 11h9M14 16h9M14 21h6" stroke="#f6f3ec" stroke-width="2" stroke-linecap="round"/></svg>Professor Prático</span>
       <h2>Ativa o teu caderno</h2>
       <div id="paywall-ok" class="auth-ok" role="status"></div>
       <div class="planos" role="radiogroup" aria-label="Escolhe o plano">
@@ -288,7 +289,7 @@
   <!-- Barra superior -->
   <header id="topo" class="topo no-print" style="display: none;">
     <div class="topo-in">
-      <span class="marca"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="3" width="22" height="26" rx="3" fill="#2f5d50"/><path d="M10 3v26" stroke="#f6f3ec" stroke-width="2"/><path d="M14 11h9M14 16h9M14 21h6" stroke="#f6f3ec" stroke-width="2" stroke-linecap="round"/></svg>TurmaCerta</span>
+      <span class="marca"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="3" width="22" height="26" rx="3" fill="#2f5d50"/><path d="M10 3v26" stroke="#f6f3ec" stroke-width="2"/><path d="M14 11h9M14 16h9M14 21h6" stroke="#f6f3ec" stroke-width="2" stroke-linecap="round"/></svg>Professor Prático</span>
       <div class="menu-wrap">
         <button id="btn-conta" class="btn-conta" type="button" aria-haspopup="true" aria-expanded="false"><span id="avatar" class="avatar">P</span><span id="user-email" class="em"></span></button>
         <div id="menu" class="menu" role="menu">
@@ -484,8 +485,9 @@
           <label for="c-respostas">Respostas do aluno (texto)</label>
           <textarea id="c-respostas" placeholder="Cola aqui as respostas do aluno ou envia foto abaixo"></textarea>
           <div class="upload-box">
-            <strong>Foto do teste do aluno:</strong>
-            <input type="file" id="foto-teste" accept="image/*">
+            <strong>Fotos do teste do aluno</strong> (até 6 páginas, podes juntar uma de cada vez)
+            <input type="file" id="foto-teste" accept="image/*" multiple>
+            <div id="paginas-info" class="muted oculto"><span id="paginas-n"></span> <button type="button" id="btn-limpar-paginas" class="btn-link">Limpar fotos</button></div>
           </div>
           <button id="btn-corrigir" class="btn-main" onclick="enviarPedido('corrigir')">Corrigir teste</button>
         </div>
@@ -501,10 +503,20 @@
         </div>
         <div class="aviso-revisao no-print">Revê sempre as respostas e cotações geradas antes de distribuir aos alunos.</div>
         <div id="conteudo-ficha"></div>
+        <div id="guardar-nota" class="guardar-nota no-print oculto">
+          <h3>Guardar no histórico do aluno</h3>
+          <p class="muted">Confirma a classificação antes de guardar. O nome do aluno não é enviado para a IA.</p>
+          <label for="n-turma">Turma</label><select id="n-turma"></select>
+          <label for="n-aluno">Aluno</label><select id="n-aluno"></select>
+          <label for="n-nota">Classificação final</label><input type="text" id="n-nota" placeholder="Ex.: 14 valores ou 72%" maxlength="40">
+          <label for="n-obs">Observação (opcional)</label><input type="text" id="n-obs" maxlength="300">
+          <button type="button" id="btn-guardar-nota" class="btn-main">Guardar no histórico</button>
+          <p id="n-feedback" class="muted" role="status"></p>
+        </div>
       </div>
     </section>
 
-    <p class="rodape-app no-print"><a href="/privacidade.html">Privacidade</a> · <a href="/termos.html">Termos</a> · TurmaCerta</p>
+    <p class="rodape-app no-print"><a href="/privacidade.html">Privacidade</a> · <a href="/termos.html">Termos</a> · Professor Prático</p>
   </div>
 
   <div id="impressao"></div>
@@ -617,6 +629,53 @@
         tabela.parentNode.insertBefore(wrap, tabela); wrap.appendChild(tabela);
       });
     }
+    // ---------- Correção: várias páginas e registo da nota ----------
+    const MAX_PAGINAS = 6;
+    let paginas = [];
+    let discCorrigida = '';
+    function mostrarPaginas() {
+      $('paginas-info').classList.toggle('oculto', !paginas.length);
+      $('paginas-n').textContent = paginas.length === 1 ? '1 página pronta.' : paginas.length + ' páginas prontas.';
+    }
+    function juntarPaginas(e) {
+      const novas = Array.from(e.target.files || []);
+      e.target.value = '';
+      mostrarErro(paginas.length + novas.length > MAX_PAGINAS ? 'Só são enviadas as primeiras 6 páginas.' : '');
+      paginas = paginas.concat(novas).slice(0, MAX_PAGINAS);
+      mostrarPaginas();
+    }
+    async function alunosParaNota() {
+      const turma = $('n-turma').value;
+      const pedido = await db().from('alunos').select('id, numero, nome').eq('turma_id', turma).order('numero', { nullsFirst: false }).order('nome');
+      if (turma !== $('n-turma').value) return;
+      $('n-aluno').innerHTML = '<option value="">Escolhe o aluno</option>' + (pedido.data || []).map((a) => `<option value="${a.id}">${a.numero ? a.numero + '. ' : ''}${esc(a.nome)}</option>`).join('');
+    }
+    function prepararNota(disciplina) {
+      discCorrigida = disciplina;
+      const turmas = estado.turmas.filter((t) => t.ano_letivo === anoLetivoDe(new Date()));
+      $('guardar-nota').classList.toggle('oculto', !turmas.length);
+      if (!turmas.length) return;
+      $('n-turma').innerHTML = turmas.map((t) => `<option value="${t.id}">${esc(t.nome)}${t.disciplina ? ' · ' + esc(t.disciplina) : ''}</option>`).join('');
+      if (turmas.some((t) => t.id === estado.turmaId)) $('n-turma').value = estado.turmaId;
+      const m = $('conteudo-ficha').textContent.match(/Classifica\u00e7\u00e3o[^:\n]{0,40}:\s*([0-9]+(?:[.,][0-9]+)?\s*(?:%|valores)?)/i);
+      $('n-nota').value = m ? m[1].trim() : '';
+      $('n-obs').value = ''; $('n-feedback').textContent = ''; $('btn-guardar-nota').disabled = false;
+      alunosParaNota();
+    }
+    async function guardarNota() {
+      const fb = $('n-feedback');
+      const aluno = $('n-aluno').value; const nota = $('n-nota').value.trim(); const obs = $('n-obs').value.trim();
+      if (!aluno || !nota) { fb.textContent = 'Escolhe o aluno e confirma a classificação.'; return; }
+      const data = hojeISO();
+      const texto = `Teste${discCorrigida ? ' de ' + discCorrigida.slice(0, 60) : ''}: ${nota}.${obs ? ' ' + obs : ''}`;
+      const novo = { turma_id: $('n-turma').value, aluno_id: aluno, data, periodo: periodoDe(data), tipo: 'evolucao', texto };
+      $('btn-guardar-nota').disabled = true;
+      const { data: ins, error } = await db().from('registos').insert(novo).select('id, aluno_id, data, periodo, tipo, texto, criado_em').single();
+      if (error) { $('btn-guardar-nota').disabled = false; fb.textContent = erroAmigavel(error); return; }
+      if (novo.turma_id === estado.turmaId) { estado.registos.unshift(ins); renderHistorico(); }
+      fb.textContent = 'Guardado no histórico do aluno.';
+    }
+
     async function enviarPedido(modo) {
       mostrarErro('');
       const btn = $(modo === 'criar' ? 'btn-criar' : 'btn-corrigir');
@@ -632,8 +691,7 @@
       } else {
         dados.ano = $('c-ano').value; dados.escala = $('c-escala').value; dados.disciplina = $('c-disciplina').value.trim();
         dados.enunciado = $('c-enunciado').value.trim(); dados.respostas = $('c-respostas').value.trim();
-        ficheiro = $('foto-teste').files[0];
-        if (!dados.respostas && !ficheiro) { mostrarErro('Cola as respostas do aluno ou anexa uma foto do teste.'); return; }
+        if (!dados.respostas && !paginas.length) { mostrarErro('Cola as respostas do aluno ou anexa fotos do teste.'); return; }
       }
       if (!supabaseClient) { mostrarErro('Módulo de autenticação indisponível. Recarrega a página.'); return; }
       btn.disabled = true;
@@ -643,6 +701,7 @@
         const session = sessData ? sessData.session : null;
         if (sessError || !session || !session.access_token) { mostrarLogin(); throw new Error('Sessão expirada. Volta a iniciar sessão.'); }
         if (ficheiro) { const img = await lerImagemReduzida(ficheiro); dados.imagemBase64 = img.base64; dados.imagemMime = img.mime; }
+        if (modo === 'corrigir' && paginas.length) dados.imagens = await Promise.all(paginas.map(async (f) => (await lerImagemReduzida(f)).base64));
         const resp = await fetch('/.netlify/functions/gerar', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + session.access_token },
@@ -658,6 +717,8 @@
         conteudo.innerHTML = window.DOMPurify ? DOMPurify.sanitize(html) : html;
         embrulharTabelas(conteudo);
         resDiv.style.display = 'block';
+        if (modo === 'corrigir') { prepararNota(dados.disciplina); paginas = []; mostrarPaginas(); }
+        else $('guardar-nota').classList.add('oculto');
         resDiv.scrollIntoView({ behavior: 'smooth' });
       } catch (err) {
         mostrarErro(err.message);
@@ -973,7 +1034,7 @@
       const [t, a, r] = await Promise.all([db().from('turmas').select('*'), db().from('alunos').select('*'), db().from('registos').select('*').limit(50000)]);
       if (t.error || a.error || r.error) { dialogo({ titulo: 'Exportação falhou', html: `<p>${esc(erroAmigavel(t.error || a.error || r.error))}</p>`, botoes: [{ texto: 'Fechar', valor: true }] }); return; }
       const dados = { exportado_em: new Date().toISOString(), conta: sessaoAtual?.user?.email, turmas: t.data, alunos: a.data, registos: r.data };
-      descarregar(new Blob([JSON.stringify(dados, null, 2)], { type: 'application/json' }), `turmacerta-dados-${hojeISO()}.json`);
+      descarregar(new Blob([JSON.stringify(dados, null, 2)], { type: 'application/json' }), `professorpratico-dados-${hojeISO()}.json`);
     }
 
     // ---------- Privacidade ----------
@@ -1015,7 +1076,7 @@
       sessaoAtual = null;
       overlay.style.display = 'flex'; paywallOverlay.style.display = 'none';
       appContainer.style.display = 'none'; $('topo').style.display = 'none';
-      $('resultado').style.display = 'none'; $('conteudo-ficha').innerHTML = '';
+      $('resultado').style.display = 'none'; $('conteudo-ficha').innerHTML = ''; paginas = []; mostrarPaginas();
       mostrarErro('');
       $('btn-google-login').disabled = false; $('btn-google-text').textContent = 'Entrar com Google';
     }
@@ -1149,6 +1210,11 @@
       $('btn-imprimir-aluno').onclick = imprimirAluno;
       $('btn-imprimir-conselho').onclick = imprimirConselho;
       $('btn-csv').onclick = exportarCSV;
+      $('foto-teste').onchange = juntarPaginas;
+      $('btn-limpar-paginas').onclick = () => { paginas = []; mostrarPaginas(); };
+      $('n-turma').onchange = alunosParaNota;
+      $('n-aluno').onchange = () => { $('btn-guardar-nota').disabled = false; $('n-feedback').textContent = ''; };
+      $('btn-guardar-nota').onclick = guardarNota;
       $('btn-logout').onclick = terminarSessao;
       $('btn-paywall-logout').onclick = terminarSessao;
     }

@@ -104,8 +104,11 @@ exports.handler = async (event) => {
       enunciado,
       respostas,
       imagemBase64,
-      imagemMime
+      imagemMime,
+      imagens
     } = body;
+
+    const fotos = Array.isArray(imagens) ? imagens.filter((i) => typeof i === 'string').slice(0, 6) : [];
 
     const apiKey = process.env.GEMINI_API_KEY;
     if (!apiKey) {
@@ -122,10 +125,10 @@ Corrige o seguinte teste de ${disciplina || 'disciplina não indicada'} (${ano |
 - Escala de classificação: ${escala}.
 ${enunciado ? `- Enunciado / Critérios do professor:\n${enunciado}` : ''}
 ${respostas ? `- Respostas do aluno:\n${respostas}` : ''}
-${imagemBase64 ? '- Analisa cuidadosamente a imagem anexada com o teste/respostas do aluno.' : ''}
+${imagemBase64 || fotos.length ? '- Analisa cuidadosamente todas as imagens anexadas (páginas do teste/respostas do aluno, por ordem). Se algo estiver ilegível, assinala-o e não inventes a resposta.' : ''}
 
 Devolve a correção em Português de Portugal (PT-PT) com:
-1. Classificação final sugerida (na escala ${escala}).
+1. Um parágrafo no formato exato "Classificação final sugerida: N" (número na escala ${escala}).
 2. Correção pergunta a pergunta (pontos atribuídos, o que está certo e o que falta/errou).
 3. Comentário pedagógico curto e construtivo para o aluno.
 - Devolve APENAS código HTML limpo (usando h2, h3, p, ul, ol, li, strong, table, tr, th, td), sem tags <html> ou <body>.`;
@@ -140,6 +143,7 @@ ${adaptada ? '- Inclui também uma secção separada com "Versão Adaptada" (lin
     }
 
     const parts = [{ text: prompt }];
+    fotos.forEach((data) => parts.push({ inline_data: { mime_type: 'image/jpeg', data } }));
     if (imagemBase64) {
       parts.push({
         inline_data: {
