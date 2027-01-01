@@ -131,6 +131,7 @@ Devolve a correção em Português de Portugal (PT-PT) com:
 1. Um parágrafo no formato exato "Classificação final sugerida: N" (número na escala ${escala}).
 2. Correção pergunta a pergunta (pontos atribuídos, o que está certo e o que falta/errou).
 3. Comentário pedagógico curto e construtivo para o aluno.
+- Escreve as fórmulas em texto simples (ex.: 2x = 8, 3 × 9), sem LaTeX nem símbolos $.
 - Devolve APENAS código HTML limpo (usando h2, h3, p, ul, ol, li, strong, table, tr, th, td), sem tags <html> ou <body>.`;
     } else {
       prompt = `Cria um(a) ${tipo} de ${disciplina} para o ${ano} sobre o tema: "${tema || 'baseado na imagem anexada'}".
@@ -139,6 +140,7 @@ Devolve a correção em Português de Portugal (PT-PT) com:
 ${imagemBase64 ? '- Usa o conteúdo da imagem do manual anexada como base principal das perguntas.' : ''}
 ${criterios ? `- No final, numa secção separada chamada "Critérios de Correção e Cotações", inclui as respostas esperadas e a distribuição de cotações (total na escala ${escala}).` : ''}
 ${adaptada ? '- Inclui também uma secção separada com "Versão Adaptada" (linguagem simplificada e apoio visual/estrutural para alunos com dificuldades de aprendizagem).' : ''}
+- Escreve as fórmulas em texto simples (ex.: 2x = 8, 3 × 9), sem LaTeX nem símbolos $.
 - Devolve APENAS código HTML limpo (usando h2, h3, p, ul, ol, li, strong, hr, table, tr, th, td), sem tags <html> ou <body>.`;
     }
 
