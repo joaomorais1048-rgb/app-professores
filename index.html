@@ -256,7 +256,7 @@
         <span id="btn-google-text">Entrar com Google</span>
       </button>
       <div id="auth-erro" class="auth-erro" role="alert"></div>
-      <p class="letra-pequena">Ao entrar aceitas os <a href="/termos.html">Termos</a> e a <a href="/privacidade.html">Política de Privacidade</a>. 9,90 €/mês ou 79 €/ano, cancelas quando quiseres.</p>
+      <p class="letra-pequena">Ao entrar aceitas os <a href="/termos.html">Termos</a> e a <a href="/privacidade.html">Política de Privacidade</a>. 14 dias grátis; depois 7,90 €/mês ou 59 €/ano. Cancelas quando quiseres.</p>
     </div>
   </div>
 
@@ -267,8 +267,8 @@
       <h2>Ativa o teu caderno</h2>
       <div id="paywall-ok" class="auth-ok" role="status"></div>
       <div class="planos" role="radiogroup" aria-label="Escolhe o plano">
-        <label class="plano"><input type="radio" name="plano" value="anual" checked><span class="p-top"><strong>Anual</strong><em class="poupa">Poupa 33%</em></span><span class="p-preco"><b>79 €</b> / ano</span><span class="p-nota">≈ 6,58 € por mês · pagamento único anual</span></label>
-        <label class="plano"><input type="radio" name="plano" value="mensal"><span class="p-top"><strong>Mensal</strong></span><span class="p-preco"><b>9,90 €</b> / mês</span><span class="p-nota">Sem fidelização</span></label>
+        <label class="plano"><input type="radio" name="plano" value="anual" checked><span class="p-top"><strong>Anual</strong><em class="poupa">Poupa 38%</em></span><span class="p-preco"><b>59 €</b> / ano</span><span class="p-nota">≈ 4,92 € por mês · pagamento único anual</span></label>
+        <label class="plano"><input type="radio" name="plano" value="mensal"><span class="p-top"><strong>Mensal</strong></span><span class="p-preco"><b>7,90 €</b> / mês</span><span class="p-nota">Sem fidelização</span></label>
       </div>
       <ul class="beneficios">
         <li>Registos por aluno em segundos, do telemóvel ou do computador</li>
@@ -277,8 +277,9 @@
         <li>Fichas de trabalho e testes em 1 minuto, com critérios</li>
       </ul>
       <div id="paywall-email" class="paywall-email"></div>
-      <a id="btn-assinar" class="btn-main" href="#">Assinar plano anual · 79 €</a>
-      <button id="btn-verificar-plano" class="btn-outline" type="button">Já paguei — verificar</button>
+      <a id="btn-assinar" class="btn-main" href="#">Experimentar 14 dias grátis</a>
+      <p class="letra-pequena" id="nota-experiencia">Hoje não pagas nada. Depois 59 €/ano; cancela antes do fim dos 14 dias e não é cobrado.</p>
+      <button id="btn-verificar-plano" class="btn-outline" type="button">Já ativei — verificar</button>
       <div id="paywall-msg" class="auth-erro" role="alert"></div>
       <p class="letra-pequena">Pagamento seguro pela Stripe. Podes <a id="link-portal-paywall" href="#" target="_blank" rel="noopener">gerir ou cancelar a assinatura</a> a qualquer momento. <button id="btn-paywall-logout" class="btn-link" type="button">Sair</button></p>
     </div>
@@ -523,8 +524,8 @@
     // ---------- Configuração ----------
     const SUPABASE_URL = 'https://byhgsevckqbzgozajvpt.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_terXyzfAJPpiqhogvFcB0A_IsUgLU7R';
-    const LINKS_PAGAMENTO = { mensal: 'https://buy.stripe.com/9B6fZh65d0ug1wr61j0Fi03', anual: 'https://buy.stripe.com/3cI8wPeBJa4Q2Av61j0Fi04' };
-    const LINK_PORTAL = 'https://billing.stripe.com/p/login/4gM9ATeBJ5OAa2XexP0Fi00';
+    const LINKS_PAGAMENTO = { mensal: 'https://buy.stripe.com/14A6oI6Jab6nf29f0ucQU00', anual: 'https://buy.stripe.com/28E6oI3wYfmDf29f0ucQU01' };
+    const LINK_PORTAL = 'https://billing.stripe.com/p/login/14A6oI6Jab6nf29f0ucQU00';
     const VERSAO_PRIVACIDADE = '2027-01';
 
     let supabaseClient = null;
@@ -1031,7 +1032,7 @@
       const atualizarBotao = () => {
         const plano = (document.querySelector('input[name="plano"]:checked') || {}).value || 'anual';
         $('btn-assinar').href = LINKS_PAGAMENTO[plano] + '?' + params.toString();
-        $('btn-assinar').textContent = plano === 'anual' ? 'Assinar plano anual · 79 €' : 'Assinar plano mensal · 9,90 €';
+        $('nota-experiencia').textContent = 'Hoje não pagas nada. Depois ' + (plano === 'anual' ? '59 €/ano' : '7,90 €/mês') + '; cancela antes do fim dos 14 dias e não é cobrado.';
       };
       document.querySelectorAll('input[name="plano"]').forEach((r) => r.onchange = atualizarBotao);
       atualizarBotao();
@@ -1095,7 +1096,7 @@
         const { data: sub } = await lerSubscricao(session.user.id);
         if (sub && sub.ativo) { subAtual = sub; mostrarApp(session); return; }
       }
-      mostrarPaywall(session, 'O pagamento ainda não foi confirmado. Aguarda um minuto e carrega em "Já paguei — verificar". Se usaste outro email no pagamento, contacta-nos.');
+      mostrarPaywall(session, 'O pagamento ainda não foi confirmado. Aguarda um minuto e carrega em "Já ativei — verificar". Se usaste outro email no pagamento, contacta-nos.');
     }
 
     async function terminarSessao() {
@@ -1192,7 +1193,7 @@
           const { data } = await supabaseClient.auth.getSession();
           if (data && data.session) await verificarSubscricao(data.session, { msg: 'Ainda não encontrámos uma assinatura ativa nesta conta. Se acabaste de pagar, aguarda um minuto.' });
           else mostrarLogin();
-        } finally { b.disabled = false; b.textContent = 'Já paguei — verificar'; }
+        } finally { b.disabled = false; b.textContent = 'Já ativei — verificar'; }
       });
     }
   </script>

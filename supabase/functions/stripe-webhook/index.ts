@@ -45,6 +45,11 @@ function fimPeriodo(sub: any): number | null {
   return typeof v === "number" ? v : null;
 }
 
+function inicioPeriodo(sub: any): number | null {
+  const v = sub?.current_period_start ?? sub?.items?.data?.[0]?.current_period_start;
+  return typeof v === "number" ? v : null;
+}
+
 async function userIdPorEmail(email?: string | null): Promise<string | null> {
   if (!email) return null;
   const { data } = await supabase.from("profiles").select("id").ilike("email", email).maybeSingle();
@@ -64,8 +69,10 @@ async function atualizarPorSubscricao(sub: any) {
     estado: sub.cancel_at_period_end && ativo ? "cancela_no_fim" : sub.status,
     stripe_subscription_id: sub.id,
     stripe_customer_id: typeof sub.customer === "string" ? sub.customer : sub.customer?.id,
-    // margem de 3 dias para a renovação chegar
-    plano_ate: fim ? new Date((fim + 3 * DIA) * 1000).toISOString() : null,
+    // margem de 3 dias para a renovação chegar; com pagamento em atraso, só 7 dias a partir do início do período
+    plano_ate: sub.status === "past_due" && inicioPeriodo(sub)
+      ? new Date((inicioPeriodo(sub)! + 7 * DIA) * 1000).toISOString()
+      : fim ? new Date((fim + 3 * DIA) * 1000).toISOString() : null,
   };
   let userId: string | null = sub.metadata?.user_id && UUID.test(sub.metadata.user_id) ? sub.metadata.user_id : null;
   if (!userId) {
@@ -105,7 +112,8 @@ Deno.serve(async (req) => {
           stripe_customer_id: obj.customer ?? null,
           stripe_subscription_id: obj.subscription ?? null,
           // provisório até chegar customer.subscription.* com a data real
-          plano_ate: new Date(Date.now() + 35 * DIA * 1000).toISOString(),
+          // (no_payment_required = período experimental de 14 dias)
+          plano_ate: new Date(Date.now() + (obj.payment_status === "paid" ? 35 : 17) * DIA * 1000).toISOString(),
           email: obj.customer_details?.email ?? null,
         });
         resultado = "ok";
