@@ -3,109 +3,249 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fichas e Testes em 1 Minuto (PT-PT)</title>
+  <title>Caderno de Turma — o registo diário do professor</title>
+  <meta name="description" content="Regista comportamento, evolução e ocorrências dos teus alunos em segundos e consulta anos e períodos anteriores. Fichas e testes incluídos.">
+  <meta name="theme-color" content="#2f5d50">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='3' width='22' height='26' rx='3' fill='%232f5d50'/%3E%3Cpath d='M10 3v26' stroke='%23f6f3ec' stroke-width='2'/%3E%3Cpath d='M14 11h9M14 16h9M14 21h6' stroke='%23f6f3ec' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: #f4f6f9; color: #1e293b; padding: 16px; }
-    .container { max-width: 780px; margin: 0 auto; }
-    .card { background: #fff; padding: 24px; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.06); margin-bottom: 20px; max-width: 100%; overflow: hidden; }
-    h1 { font-size: 23px; margin-bottom: 4px; color: #0f172a; }
-    .sub { color: #64748b; font-size: 14px; margin-bottom: 18px; }
+    :root {
+      --papel: #f6f3ec;
+      --folha: #ffffff;
+      --tinta: #1f2a2e;
+      --tinta-2: #4a5559;
+      --tinta-3: #7a8386;
+      --linha: #e3ddd0;
+      --linha-2: #d2cbbb;
+      --verde: #2f5d50;
+      --verde-2: #244a40;
+      --verde-claro: #e4ede8;
+      --ambar: #a2671b;
+      --ambar-claro: #f6ecdc;
+      --vermelho: #a63d32;
+      --vermelho-claro: #f7e6e3;
+      --azul: #35577a;
+      --azul-claro: #e4ebf2;
+      --raio: 12px;
+      --sombra: 0 1px 2px rgba(31,42,46,.05), 0 6px 18px rgba(31,42,46,.05);
+      --serif: 'Source Serif 4', Georgia, serif;
+      --sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { background: var(--papel); color: var(--tinta); font-family: var(--sans); font-size: 16px; line-height: 1.5; padding: 0 0 48px; }
+    button, input, select, textarea { font-family: inherit; }
+    a { color: var(--verde); }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 16px; }
+    .card { background: var(--folha); padding: 22px; border-radius: var(--raio); border: 1px solid var(--linha); box-shadow: var(--sombra); margin-bottom: 16px; max-width: 100%; overflow: hidden; }
+    h1, h2, h3 { font-family: var(--serif); color: var(--tinta); line-height: 1.2; }
+    h1 { font-size: 24px; margin-bottom: 4px; }
+    h2 { font-size: 20px; }
+    h3 { font-size: 17px; }
+    .sub { color: var(--tinta-2); font-size: 15px; margin-bottom: 16px; }
+    .muted { color: var(--tinta-3); font-size: 14px; }
+    .oculto { display: none !important; }
+
+    /* Marca */
+    .marca { display: inline-flex; align-items: center; gap: 10px; font-family: var(--serif); font-weight: 700; font-size: 19px; color: var(--tinta); text-decoration: none; }
+    .marca svg { flex-shrink: 0; }
 
     /* Ecrãs de Login e Subscrição */
-    .overlay { position: fixed; inset: 0; background: #f4f6f9; z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 20px; }
-    .auth-card { background: #fff; padding: 32px 24px; border-radius: 16px; box-shadow: 0 10px 28px rgba(0,0,0,0.08); text-align: center; max-width: 400px; width: 100%; }
-    .auth-card h2 { font-size: 24px; color: #0f172a; margin-bottom: 8px; }
-    .auth-card p { color: #64748b; font-size: 14px; margin-bottom: 20px; line-height: 1.5; }
-    .paywall-email { font-size: 13px; color: #334155; background: #f1f5f9; padding: 8px 12px; border-radius: 8px; margin-bottom: 16px; word-break: break-all; }
-    .btn-google { width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 16px; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; color: #0f172a; font-size: 15px; font-weight: 600; cursor: pointer; transition: background 0.15s; }
-    .btn-google:hover { background: #f8fafc; }
-    .btn-google:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-outline { width: 100%; margin-top: 10px; padding: 11px 16px; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; color: #334155; font-size: 14px; font-weight: 600; cursor: pointer; }
-    .btn-outline:hover { background: #f8fafc; }
-    .auth-erro { display: none; margin-top: 14px; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; padding: 10px 12px; border-radius: 8px; font-size: 13px; text-align: left; }
+    .overlay { position: fixed; inset: 0; background: var(--papel); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 20px; overflow-y: auto; }
+    .auth-card { background: var(--folha); padding: 32px 26px; border-radius: 16px; border: 1px solid var(--linha); box-shadow: var(--sombra); text-align: left; max-width: 420px; width: 100%; margin: auto; }
+    .auth-card h2 { font-size: 26px; margin: 18px 0 8px; }
+    .auth-card p { color: var(--tinta-2); font-size: 15px; margin-bottom: 18px; }
+    .beneficios { list-style: none; margin: 0 0 20px; display: grid; gap: 8px; }
+    .beneficios li { display: flex; gap: 10px; font-size: 15px; color: var(--tinta); }
+    .beneficios li::before { content: ''; flex-shrink: 0; width: 18px; height: 18px; margin-top: 2px; border-radius: 50%; background: var(--verde-claro) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%232f5d50' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat; }
+    .preco { display: flex; align-items: baseline; gap: 6px; margin: 4px 0 16px; }
+    .preco strong { font-family: var(--serif); font-size: 32px; }
+    .preco span { color: var(--tinta-2); }
+    .planos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 4px 0 16px; }
+    .plano { position: relative; display: flex; flex-direction: column; gap: 2px; border: 1.5px solid var(--linha-2); border-radius: 12px; padding: 12px; cursor: pointer; margin: 0; font-weight: 400; color: var(--tinta); }
+    .plano input { position: absolute; opacity: 0; pointer-events: none; }
+    .plano:has(input:checked) { border-color: var(--verde); background: var(--verde-claro); box-shadow: 0 0 0 1px var(--verde) inset; }
+    .plano:has(input:focus-visible) { outline: 2px solid var(--verde); outline-offset: 2px; }
+    .p-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 15px; }
+    .poupa { font-style: normal; font-size: 12px; font-weight: 700; color: #fff; background: var(--verde); border-radius: 999px; padding: 1px 7px; white-space: nowrap; }
+    .p-preco { font-size: 14px; color: var(--tinta-2); }
+    .p-preco b { font-family: var(--serif); font-size: 24px; color: var(--tinta); }
+    .p-nota { font-size: 12.5px; color: var(--tinta-3); line-height: 1.35; }
+    .paywall-email { font-size: 14px; color: var(--tinta-2); background: var(--papel); padding: 8px 12px; border-radius: 8px; margin-bottom: 14px; word-break: break-all; }
+    .letra-pequena { font-size: 13px; color: var(--tinta-3); margin-top: 14px; }
+    .btn-google { width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 13px 16px; border: 1px solid var(--linha-2); border-radius: 10px; background: #fff; color: var(--tinta); font-size: 16px; font-weight: 600; cursor: pointer; }
+    .btn-google:hover { background: #faf8f3; }
+    .btn-google:disabled { opacity: .6; cursor: not-allowed; }
+    .auth-erro { display: none; margin-top: 14px; background: var(--vermelho-claro); color: var(--vermelho); border: 1px solid #ecc9c3; padding: 10px 12px; border-radius: 8px; font-size: 14px; }
+    .auth-ok { display: none; margin-bottom: 14px; background: var(--verde-claro); color: var(--verde-2); border: 1px solid #c8dad1; padding: 10px 12px; border-radius: 8px; font-size: 14px; }
 
-    /* Barra do utilizador autenticado */
-    .user-bar { display: none; align-items: center; justify-content: space-between; gap: 10px; background: #fff; padding: 10px 14px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); margin-bottom: 12px; font-size: 13px; }
-    .user-info { display: flex; align-items: center; gap: 8px; min-width: 0; color: #334155; font-weight: 500; }
-    .user-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; flex-shrink: 0; }
-    #user-email { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .btn-logout { flex-shrink: 0; border: none; background: #fee2e2; color: #b91c1c; padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: 600; }
-    .btn-logout:hover { background: #fecaca; }
+    /* Botões */
+    .btn-main { width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--verde); color: #fff; border: none; padding: 13px 16px; font-size: 16px; font-weight: 700; border-radius: 10px; cursor: pointer; text-decoration: none; }
+    .btn-main:hover { background: var(--verde-2); }
+    .btn-main:disabled { background: #9aa7a3; cursor: not-allowed; }
+    .btn-outline { width: 100%; display: inline-flex; align-items: center; justify-content: center; margin-top: 10px; padding: 11px 16px; border: 1px solid var(--linha-2); border-radius: 10px; background: #fff; color: var(--tinta); font-size: 15px; font-weight: 600; cursor: pointer; text-decoration: none; }
+    .btn-outline:hover { background: #faf8f3; }
+    .btn-peq { border: 1px solid var(--linha-2); background: #fff; color: var(--tinta); padding: 7px 12px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .btn-peq:hover { background: #faf8f3; }
+    .btn-peq.primario { background: var(--verde); border-color: var(--verde); color: #fff; }
+    .btn-peq.primario:hover { background: var(--verde-2); }
+    .btn-peq.perigo { color: var(--vermelho); }
+    .btn-peq.primario.perigo-bg { background: var(--vermelho); border-color: var(--vermelho); color: #fff; }
+    .btn-link { background: none; border: none; color: var(--verde); font-weight: 600; font-size: 14px; cursor: pointer; padding: 4px 0; text-decoration: underline; text-underline-offset: 2px; }
 
-    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: #e2e8f0; padding: 4px; border-radius: 12px; margin-bottom: 20px; }
-    .tab { background: transparent; color: #475569; padding: 10px; font-size: 14px; font-weight: 700; border: none; border-radius: 9px; cursor: pointer; }
-    .tab.ativa { background: #fff; color: #2563eb; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+    /* Barra superior */
+    .topo { position: sticky; top: 0; z-index: 20; background: rgba(246,243,236,.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--linha); margin-bottom: 18px; }
+    .topo-in { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; max-width: 860px; margin: 0 auto; }
+    .menu-wrap { position: relative; }
+    .btn-conta { display: flex; align-items: center; gap: 8px; border: 1px solid var(--linha-2); background: #fff; border-radius: 999px; padding: 6px 12px 6px 6px; cursor: pointer; font-size: 14px; color: var(--tinta); max-width: 230px; }
+    .avatar { width: 26px; height: 26px; border-radius: 50%; background: var(--verde-claro); color: var(--verde); font-weight: 700; display: grid; place-items: center; font-size: 13px; flex-shrink: 0; }
+    .btn-conta span.em { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .menu { position: absolute; right: 0; top: calc(100% + 6px); background: #fff; border: 1px solid var(--linha); border-radius: 12px; box-shadow: 0 10px 30px rgba(31,42,46,.12); min-width: 250px; padding: 6px; display: none; }
+    .menu.aberto { display: block; }
+    .menu .info { padding: 8px 10px 10px; border-bottom: 1px solid var(--linha); margin-bottom: 4px; font-size: 13px; color: var(--tinta-2); word-break: break-all; }
+    .menu .info strong { display: block; color: var(--tinta); font-size: 14px; }
+    .menu a, .menu button { display: block; width: 100%; text-align: left; padding: 9px 10px; border-radius: 8px; font-size: 15px; color: var(--tinta); background: none; border: none; cursor: pointer; text-decoration: none; }
+    .menu a:hover, .menu button:hover { background: var(--papel); }
+    .menu .sair { color: var(--vermelho); }
+
+    .nav { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #ebe6da; padding: 4px; border-radius: 12px; margin-bottom: 16px; }
+    .nav button { background: transparent; color: var(--tinta-2); padding: 10px; font-size: 15px; font-weight: 700; border: none; border-radius: 9px; cursor: pointer; }
+    .nav button.ativa { background: #fff; color: var(--verde-2); box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--papel); padding: 4px; border-radius: 10px; margin-bottom: 18px; border: 1px solid var(--linha); }
+    .tab { background: transparent; color: var(--tinta-2); padding: 9px; font-size: 14px; font-weight: 700; border: none; border-radius: 8px; cursor: pointer; }
+    .tab.ativa { background: #fff; color: var(--verde-2); box-shadow: 0 1px 4px rgba(0,0,0,.08); }
 
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
-    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+    .grid-3 { display: grid; grid-template-columns: 1.1fr 1fr .8fr; gap: 10px; }
+    @media (max-width: 640px) { .grid, .grid-3 { grid-template-columns: 1fr; gap: 8px; } }
 
-    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; color: #334155; }
-    select, input[type="text"], textarea { width: 100%; padding: 11px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 15px; outline: none; margin-bottom: 12px; }
+    label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 5px; color: var(--tinta-2); }
+    select, input[type="text"], input[type="date"], input[type="number"], textarea { width: 100%; padding: 10px 11px; border: 1px solid var(--linha-2); border-radius: 10px; font-size: 16px; outline: none; margin-bottom: 12px; background: #fff; color: var(--tinta); }
+    select:focus, input:focus, textarea:focus { border-color: var(--verde); box-shadow: 0 0 0 3px rgba(47,93,80,.15); }
     textarea { min-height: 85px; resize: vertical; }
 
-    .upload-box { border: 1.5px dashed #94a3b8; border-radius: 10px; padding: 12px; margin-bottom: 14px; background: #f8fafc; font-size: 13px; color: #475569; }
-    .upload-box input { margin-top: 6px; width: 100%; font-size: 13px; }
+    .upload-box { border: 1.5px dashed var(--linha-2); border-radius: 10px; padding: 12px; margin-bottom: 14px; background: #fbfaf6; font-size: 14px; color: var(--tinta-2); }
+    .upload-box input { margin-top: 6px; width: 100%; font-size: 14px; }
+    .check { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 15px; font-weight: 500; cursor: pointer; color: var(--tinta); }
+    .check input { width: auto; margin: 0; accent-color: var(--verde); }
 
-    .check { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 14px; font-weight: 500; cursor: pointer; }
-    .check input { width: auto; margin: 0; }
-
-    .btn-main { width: 100%; background: #2563eb; color: #fff; border: none; padding: 14px; font-size: 16px; font-weight: 700; border-radius: 10px; cursor: pointer; margin-top: 8px; }
-    .btn-main:hover { background: #1d4ed8; }
-    .btn-main:disabled { background: #94a3b8; cursor: not-allowed; }
-
-    .erro-box { display: none; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; padding: 12px; border-radius: 10px; font-size: 14px; margin-top: 12px; }
+    .erro-box { display: none; background: var(--vermelho-claro); color: var(--vermelho); border: 1px solid #ecc9c3; padding: 12px; border-radius: 10px; font-size: 15px; margin-top: 12px; }
+    .aviso { font-size: 14px; color: var(--ambar); background: var(--ambar-claro); border: 1px solid #ecd9b8; padding: 9px 12px; border-radius: 8px; margin-bottom: 14px; }
 
     .acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-    .btn-sec { flex: 1; min-width: 120px; background: #0f172a; color: #fff; border: none; padding: 11px; font-size: 14px; font-weight: 600; border-radius: 10px; cursor: pointer; }
-    .btn-pdf { background: #dc2626; }
-    .btn-word { background: #1d4ed8; }
-    .btn-sec:hover { opacity: 0.9; }
-    .btn-sec:disabled { background: #94a3b8; cursor: not-allowed; }
+    .btn-sec { flex: 1; min-width: 120px; background: var(--tinta); color: #fff; border: none; padding: 11px; font-size: 15px; font-weight: 600; border-radius: 10px; cursor: pointer; }
+    .btn-sec:hover { opacity: .92; }
+    .aviso-revisao { font-size: 13px; color: var(--tinta-2); background: var(--papel); border: 1px solid var(--linha); padding: 8px 10px; border-radius: 8px; margin-bottom: 16px; }
 
-    .aviso-revisao { font-size: 12px; color: #64748b; background: #f8fafc; border: 1px solid #e2e8f0; padding: 8px 10px; border-radius: 8px; margin-bottom: 16px; }
-
-    .oculto { display: none; }
     #resultado { display: none; line-height: 1.6; }
     #conteudo-ficha { max-width: 100%; overflow-wrap: break-word; }
-    #conteudo-ficha h2, #conteudo-ficha h3 { margin: 16px 0 8px; color: #0f172a; }
+    #conteudo-ficha h2, #conteudo-ficha h3 { margin: 16px 0 8px; }
     #conteudo-ficha p, #conteudo-ficha li { margin-bottom: 8px; }
     #conteudo-ficha ul, #conteudo-ficha ol { padding-left: 22px; margin-bottom: 12px; }
-    #conteudo-ficha hr { border: none; border-top: 1px solid #cbd5e1; margin: 20px 0; }
-
-    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 12px 0; border: 1px solid #e2e8f0; border-radius: 8px; }
+    #conteudo-ficha hr { border: none; border-top: 1px solid var(--linha-2); margin: 20px 0; }
+    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 12px 0; border: 1px solid var(--linha); border-radius: 8px; }
     #conteudo-ficha table { width: 100%; min-width: 440px; border-collapse: collapse; font-size: 14px; }
-    #conteudo-ficha th, #conteudo-ficha td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+    #conteudo-ficha th, #conteudo-ficha td { border: 1px solid var(--linha-2); padding: 8px; text-align: left; vertical-align: top; }
 
-    @media (max-width: 600px) {
-      .card { padding: 18px; }
-      #conteudo-ficha th, #conteudo-ficha td { padding: 6px 8px; font-size: 13px; }
-    }
+    /* Caderno */
+    .barra-turma { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+    .barra-turma > div { flex: 1; min-width: 140px; }
+    .barra-turma select { margin-bottom: 0; }
+    .barra-turma .btns { flex: 0 0 auto; display: flex; gap: 6px; min-width: 0; }
+    .secao-titulo { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .alunos-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; max-height: 236px; overflow-y: auto; padding: 2px; }
+    .chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--linha-2); background: #fff; color: var(--tinta); border-radius: 999px; padding: 7px 12px; font-size: 15px; cursor: pointer; line-height: 1.2; }
+    .chip .n { font-size: 12px; font-weight: 700; color: var(--tinta-3); }
+    .chip:hover { border-color: var(--verde); }
+    .chip.sel { background: var(--verde); border-color: var(--verde); color: #fff; }
+    .chip.sel .n { color: #d5e4dd; }
+    .chip.turma { border-style: dashed; }
+    .tipos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+    @media (max-width: 520px) { .tipos { grid-template-columns: repeat(2, 1fr); } }
+    .tipo-btn { border: 1px solid var(--linha-2); background: #fff; color: var(--tinta); border-radius: 10px; padding: 10px 6px; font-size: 15px; font-weight: 600; cursor: pointer; }
+    .tipo-btn[data-tipo="comportamento"].sel { background: var(--ambar-claro); border-color: var(--ambar); color: #7a4c12; }
+    .tipo-btn[data-tipo="evolucao"].sel { background: var(--verde-claro); border-color: var(--verde); color: var(--verde-2); }
+    .tipo-btn[data-tipo="ocorrencia"].sel { background: var(--vermelho-claro); border-color: var(--vermelho); color: var(--vermelho); }
+    .tipo-btn[data-tipo="nota"].sel { background: var(--azul-claro); border-color: var(--azul); color: var(--azul); }
+    .frases { display: flex; flex-wrap: wrap; gap: 6px; margin: -4px 0 12px; }
+    .frase { border: none; background: var(--papel); color: var(--tinta-2); border-radius: 999px; padding: 5px 10px; font-size: 14px; cursor: pointer; }
+    .frase:hover { background: #ebe6da; color: var(--tinta); }
+    .linha-guardar { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
+    .linha-guardar > div { flex: 0 0 170px; }
+    .linha-guardar input { margin-bottom: 0; }
+    .linha-guardar .btn-main { flex: 1; min-width: 160px; }
+    .feedback { font-size: 14px; color: var(--verde-2); min-height: 20px; margin-top: 8px; }
+    .filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .filtros select { width: auto; flex: 1; min-width: 130px; margin-bottom: 0; font-size: 15px; padding: 8px 10px; }
+    .registos { list-style: none; display: grid; gap: 8px; }
+    .registo { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: start; padding: 10px 12px; border: 1px solid var(--linha); border-radius: 10px; background: #fcfbf8; }
+    .registo .data { font-size: 13px; color: var(--tinta-3); white-space: nowrap; padding-top: 2px; min-width: 56px; }
+    .registo .txt { font-size: 15px; overflow-wrap: anywhere; }
+    .registo .quem { font-weight: 700; margin-right: 6px; }
+    .etq { display: inline-block; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 1px 8px; margin-right: 6px; vertical-align: 1px; }
+    .etq.comportamento { background: var(--ambar-claro); color: #7a4c12; }
+    .etq.evolucao { background: var(--verde-claro); color: var(--verde-2); }
+    .etq.ocorrencia { background: var(--vermelho-claro); color: var(--vermelho); }
+    .etq.nota { background: var(--azul-claro); color: var(--azul); }
+    .registo .apagar { border: none; background: none; color: var(--tinta-3); cursor: pointer; font-size: 18px; line-height: 1; padding: 2px 4px; border-radius: 6px; }
+    .registo .apagar:hover { color: var(--vermelho); background: var(--vermelho-claro); }
+    .vazio { text-align: center; padding: 26px 12px; color: var(--tinta-2); border: 1px dashed var(--linha-2); border-radius: 12px; background: #fcfbf8; }
+    .vazio h3 { margin-bottom: 6px; }
+    .vazio p { margin-bottom: 14px; font-size: 15px; }
+    .vazio .btn-main { width: auto; padding: 11px 20px; }
+    .resumo-numeros { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .resumo-numeros div { flex: 1; min-width: 110px; background: var(--papel); border-radius: 10px; padding: 8px 12px; }
+    .resumo-numeros strong { display: block; font-family: var(--serif); font-size: 22px; }
+    .resumo-numeros span { font-size: 13px; color: var(--tinta-2); }
 
-    @page {
-      size: A4;
-      margin: 14mm;
-    }
+    /* Diálogo */
+    .dialogo-fundo { position: fixed; inset: 0; background: rgba(31,42,46,.45); z-index: 60; display: none; align-items: center; justify-content: center; padding: 16px; }
+    .dialogo-fundo.aberto { display: flex; }
+    .dialogo { background: #fff; border-radius: 14px; padding: 22px; width: 100%; max-width: 480px; max-height: calc(100vh - 32px); overflow-y: auto; box-shadow: 0 20px 50px rgba(0,0,0,.2); }
+    .dialogo h2 { margin-bottom: 8px; }
+    .dialogo p, .dialogo li { font-size: 15px; color: var(--tinta-2); }
+    .dialogo ul { padding-left: 20px; margin: 8px 0 14px; display: grid; gap: 4px; }
+    .dialogo .rodape { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; flex-wrap: wrap; }
+    .dialogo .rodape .btn-peq { padding: 10px 16px; font-size: 15px; }
 
+    .rodape-app { text-align: center; font-size: 13px; color: var(--tinta-3); margin-top: 24px; }
+    .rodape-app a { color: var(--tinta-2); }
+
+    /* Impressão */
+    #impressao { display: none; }
+    @page { size: A4; margin: 14mm; }
     @media print {
       body { background: #fff; padding: 0; color: #000; }
-      .no-print { display: none !important; }
-      .container { max-width: 100%; margin: 0; }
-      .card { box-shadow: none; padding: 0; margin: 0; overflow: visible; border-radius: 0; }
+      .no-print, .topo, .overlay, .dialogo-fundo { display: none !important; }
+      .container { max-width: 100%; margin: 0; padding: 0; }
+      .card { box-shadow: none; padding: 0; margin: 0; overflow: visible; border: none; border-radius: 0; }
       .table-wrap { overflow: visible !important; border: none !important; }
       #conteudo-ficha { font-size: 11pt; line-height: 1.5; }
-      #conteudo-ficha h2, #conteudo-ficha h3 { page-break-after: avoid; break-after: avoid; }
+      #conteudo-ficha h2, #conteudo-ficha h3 { break-after: avoid; }
       #conteudo-ficha table { min-width: 0 !important; width: 100% !important; font-size: 10pt; }
-      #conteudo-ficha tr { page-break-inside: avoid; break-inside: avoid; }
+      #conteudo-ficha tr { break-inside: avoid; }
+      body.imprimir-caderno #app-container { display: none !important; }
+      body.imprimir-caderno #impressao { display: block !important; font-size: 10.5pt; }
+      #impressao h1 { font-size: 16pt; margin-bottom: 2pt; }
+      #impressao h2 { font-size: 13pt; margin: 12pt 0 4pt; break-after: avoid; }
+      #impressao .meta { color: #444; margin-bottom: 10pt; }
+      #impressao table { width: 100%; border-collapse: collapse; margin-bottom: 8pt; }
+      #impressao th, #impressao td { border: 1px solid #999; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+      #impressao tr { break-inside: avoid; }
+      #impressao .conf { margin-top: 14pt; font-size: 8.5pt; color: #555; }
     }
   </style>
 </head>
 <body>
-  <!-- Ecrã de Login com Google (Supabase) -->
+  <!-- Ecrã de entrada -->
   <div id="auth-overlay" class="overlay no-print">
     <div class="auth-card">
-      <h2>HelloProf</h2>
-      <p>Assistente de Professores (PT-PT).<br>Inicia sessão para criar e corrigir fichas.</p>
+      <span class="marca"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="3" width="22" height="26" rx="3" fill="#2f5d50"/><path d="M10 3v26" stroke="#f6f3ec" stroke-width="2"/><path d="M14 11h9M14 16h9M14 21h6" stroke="#f6f3ec" stroke-width="2" stroke-linecap="round"/></svg>Caderno de Turma</span>
+      <h2>O registo diário das tuas turmas, sempre à mão.</h2>
+      <p>Anota comportamento, evolução e ocorrências em segundos. No fim do período, o resumo para o conselho de turma já está feito.</p>
       <button id="btn-google-login" class="btn-google" type="button">
         <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
           <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
@@ -115,513 +255,946 @@
         </svg>
         <span id="btn-google-text">Entrar com Google</span>
       </button>
-      <div id="auth-erro" class="auth-erro"></div>
+      <div id="auth-erro" class="auth-erro" role="alert"></div>
+      <p class="letra-pequena">Ao entrar aceitas os <a href="/termos.html">Termos</a> e a <a href="/privacidade.html">Política de Privacidade</a>. 9,90 €/mês ou 79 €/ano, cancelas quando quiseres.</p>
     </div>
   </div>
 
-  <!-- Ecrã de bloqueio quando não há subscrição ativa -->
+  <!-- Ecrã de subscrição -->
   <div id="paywall-overlay" class="overlay no-print" style="display: none;">
     <div class="auth-card">
-      <h2>Subscrição necessária</h2>
-      <p>O acesso ao HelloProf está reservado a contas com plano ativo.</p>
+      <span class="marca"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="3" width="22" height="26" rx="3" fill="#2f5d50"/><path d="M10 3v26" stroke="#f6f3ec" stroke-width="2"/><path d="M14 11h9M14 16h9M14 21h6" stroke="#f6f3ec" stroke-width="2" stroke-linecap="round"/></svg>Caderno de Turma</span>
+      <h2>Ativa o teu caderno</h2>
+      <div id="paywall-ok" class="auth-ok" role="status"></div>
+      <div class="planos" role="radiogroup" aria-label="Escolhe o plano">
+        <label class="plano"><input type="radio" name="plano" value="anual" checked><span class="p-top"><strong>Anual</strong><em class="poupa">Poupa 33%</em></span><span class="p-preco"><b>79 €</b> / ano</span><span class="p-nota">≈ 6,58 € por mês · pagamento único anual</span></label>
+        <label class="plano"><input type="radio" name="plano" value="mensal"><span class="p-top"><strong>Mensal</strong></span><span class="p-preco"><b>9,90 €</b> / mês</span><span class="p-nota">Sem fidelização</span></label>
+      </div>
+      <ul class="beneficios">
+        <li>Registos por aluno em segundos, do telemóvel ou do computador</li>
+        <li>Histórico por ano letivo e período, sempre consultável</li>
+        <li>Resumo pronto para o conselho de turma e ficha do aluno para imprimir</li>
+        <li>Fichas de trabalho e testes em 1 minuto, com critérios</li>
+      </ul>
       <div id="paywall-email" class="paywall-email"></div>
-      <div id="paywall-msg" class="auth-erro"></div>
-      <button id="btn-verificar-plano" class="btn-main" type="button">Verificar novamente</button>
-      <button id="btn-paywall-logout" class="btn-outline" type="button">Sair</button>
+      <a id="btn-assinar" class="btn-main" href="#">Assinar plano anual · 79 €</a>
+      <button id="btn-verificar-plano" class="btn-outline" type="button">Já paguei — verificar</button>
+      <div id="paywall-msg" class="auth-erro" role="alert"></div>
+      <p class="letra-pequena">Pagamento seguro pela Stripe. Podes <a id="link-portal-paywall" href="#" target="_blank" rel="noopener">gerir ou cancelar a assinatura</a> a qualquer momento. <button id="btn-paywall-logout" class="btn-link" type="button">Sair</button></p>
     </div>
   </div>
 
-  <!-- Aplicação principal (só aparece após login e subscrição ativa) -->
+  <!-- Barra superior -->
+  <header id="topo" class="topo no-print" style="display: none;">
+    <div class="topo-in">
+      <span class="marca"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="3" width="22" height="26" rx="3" fill="#2f5d50"/><path d="M10 3v26" stroke="#f6f3ec" stroke-width="2"/><path d="M14 11h9M14 16h9M14 21h6" stroke="#f6f3ec" stroke-width="2" stroke-linecap="round"/></svg>Caderno de Turma</span>
+      <div class="menu-wrap">
+        <button id="btn-conta" class="btn-conta" type="button" aria-haspopup="true" aria-expanded="false"><span id="avatar" class="avatar">P</span><span id="user-email" class="em"></span></button>
+        <div id="menu" class="menu" role="menu">
+          <div class="info"><strong>A tua conta</strong><span id="menu-email"></span><br><span id="menu-plano"></span></div>
+          <a id="link-portal" href="#" target="_blank" rel="noopener" role="menuitem">Gerir assinatura e faturas</a>
+          <button id="btn-exportar-tudo" type="button" role="menuitem">Descarregar todos os meus dados</button>
+          <button id="btn-rever-privacidade" type="button" role="menuitem">Regras de privacidade</button>
+          <a href="/privacidade.html" target="_blank" rel="noopener" role="menuitem">Política de privacidade</a>
+          <button id="btn-logout" class="sair" type="button" role="menuitem">Sair</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Aplicação -->
   <div id="app-container" class="container" style="display: none;">
-    <div id="user-bar" class="user-bar no-print">
-      <div class="user-info">
-        <span class="user-dot"></span>
-        <span id="user-email"></span>
-      </div>
-      <button id="btn-logout" class="btn-logout" type="button">Sair</button>
-    </div>
+    <nav class="nav no-print" aria-label="Secções">
+      <button id="nav-caderno" class="ativa" type="button">Caderno</button>
+      <button id="nav-fichas" type="button">Fichas e testes</button>
+    </nav>
 
-    <div class="card no-print">
-      <h1>Assistente de Professores (PT-PT)</h1>
-      <p class="sub">Alinhado com as Aprendizagens Essenciais • Criar e Corrigir em 1 minuto</p>
-
-      <div class="tabs">
-        <button id="tab-criar" class="tab ativa" onclick="mudarTab('criar')">Criar Ficha / Teste</button>
-        <button id="tab-corrigir" class="tab" onclick="mudarTab('corrigir')">Corrigir Teste</button>
-      </div>
-
-      <!-- SEPARADOR CRIAR -->
-      <div id="painel-criar">
-        <div class="grid">
+    <!-- ===== CADERNO ===== -->
+    <section id="secao-caderno" class="no-print">
+      <div class="card">
+        <div class="barra-turma">
           <div>
-            <label for="ano">Ano de escolaridade</label>
-            <select id="ano">
-              <option>1.º ano</option><option>2.º ano</option><option>3.º ano</option>
-              <option>4.º ano</option><option selected>5.º ano</option><option>6.º ano</option>
-              <option>7.º ano</option><option>8.º ano</option><option>9.º ano</option>
-              <option>10.º ano</option><option>11.º ano</option><option>12.º ano</option>
+            <label for="sel-ano">Ano letivo</label>
+            <select id="sel-ano"></select>
+          </div>
+          <div>
+            <label for="sel-turma">Turma</label>
+            <select id="sel-turma"></select>
+          </div>
+          <div>
+            <label for="sel-periodo">Período</label>
+            <select id="sel-periodo">
+              <option value="1">1.º período</option>
+              <option value="2">2.º período</option>
+              <option value="3">3.º período</option>
             </select>
           </div>
-          <div>
-            <label for="tipo">Tipo de documento</label>
-            <select id="tipo">
-              <option>Ficha de Trabalho</option>
-              <option>Teste de Avaliação</option>
-              <option>Mini-Teste</option>
-            </select>
+          <div class="btns">
+            <button id="btn-nova-turma" class="btn-peq" type="button">+ Turma</button>
           </div>
         </div>
-
-        <div class="grid">
-          <div>
-            <label for="disciplina">Disciplina</label>
-            <input type="text" id="disciplina" placeholder="Ex.: Português, Matemática...">
-          </div>
-          <div>
-            <label for="escala">Escala de cotações</label>
-            <select id="escala">
-              <option value="0 a 100%">0 a 100% (Básico)</option>
-              <option value="0 a 20 valores">0 a 20 valores (Secundário)</option>
-            </select>
-          </div>
-        </div>
-
-        <label for="tema">Tema ou texto de apoio</label>
-        <textarea id="tema" placeholder="Ex.: D. Afonso Henriques (ou cola aqui um texto do manual)"></textarea>
-
-        <div class="upload-box">
-          <strong>Opcional:</strong> Foto de uma página do manual
-          <input type="file" id="foto-manual" accept="image/*">
-        </div>
-
-        <label class="check">
-          <input type="checkbox" id="criterios" checked>
-          Incluir critérios de correção e cotações
-        </label>
-
-        <label class="check">
-          <input type="checkbox" id="adaptada">
-          Incluir versão adaptada (alunos com dificuldades de aprendizagem)
-        </label>
-
-        <button id="btn-criar" class="btn-main" onclick="enviarPedido('criar')">Gerar Ficha em 1 Minuto</button>
       </div>
 
-      <!-- SEPARADOR CORRIGIR -->
-      <div id="painel-corrigir" class="oculto">
-        <div class="grid">
-          <div>
-            <label for="c-ano">Ano de escolaridade</label>
-            <select id="c-ano">
-              <option>1.º ano</option><option>2.º ano</option><option>3.º ano</option>
-              <option>4.º ano</option><option selected>5.º ano</option><option>6.º ano</option>
-              <option>7.º ano</option><option>8.º ano</option><option>9.º ano</option>
-              <option>10.º ano</option><option>11.º ano</option><option>12.º ano</option>
-            </select>
+      <div id="caderno-vazio" class="card oculto">
+        <div class="vazio">
+          <h3>Começa pela tua primeira turma</h3>
+          <p>Cria a turma e cola a lista de alunos. Demora menos de um minuto.</p>
+          <button id="btn-primeira-turma" class="btn-main" type="button">Criar turma</button>
+        </div>
+      </div>
+
+      <div id="caderno-conteudo" class="oculto">
+        <div class="card">
+          <div class="secao-titulo">
+            <h2>Registo rápido</h2>
+            <button id="btn-gerir-alunos" class="btn-link" type="button">Gerir alunos</button>
           </div>
-          <div>
-            <label for="c-escala">Escala de classificação</label>
-            <select id="c-escala">
-              <option value="0 a 100%">0 a 100%</option>
-              <option value="0 a 20 valores">0 a 20 valores</option>
-            </select>
+          <div id="sem-alunos" class="aviso oculto">Esta turma ainda não tem alunos. <button class="btn-link" type="button" id="btn-add-alunos-aviso">Adicionar alunos</button></div>
+          <div id="alunos-grid" class="alunos-grid" aria-label="Escolhe o aluno"></div>
+          <div class="tipos" role="group" aria-label="Tipo de registo">
+            <button class="tipo-btn sel" data-tipo="comportamento" type="button">Comportamento</button>
+            <button class="tipo-btn" data-tipo="evolucao" type="button">Evolução</button>
+            <button class="tipo-btn" data-tipo="ocorrencia" type="button">Ocorrência</button>
+            <button class="tipo-btn" data-tipo="nota" type="button">Nota rápida</button>
           </div>
+          <label for="txt-registo" class="oculto">Registo</label>
+          <textarea id="txt-registo" maxlength="1000" placeholder="Ex.: Participou ativamente e ajudou o colega do lado." style="min-height:70px"></textarea>
+          <div id="frases" class="frases"></div>
+          <div class="linha-guardar">
+            <div>
+              <label for="data-registo">Data</label>
+              <input type="date" id="data-registo">
+            </div>
+            <button id="btn-guardar-registo" class="btn-main" type="button">Guardar registo</button>
+          </div>
+          <div id="feedback-registo" class="feedback" role="status"></div>
         </div>
 
-        <label for="c-disciplina">Disciplina</label>
-        <input type="text" id="c-disciplina" placeholder="Ex.: História, Ciências, Português...">
+        <div class="card">
+          <div class="secao-titulo">
+            <h2>Histórico</h2>
+            <div style="display:flex; gap:6px; flex-wrap:wrap">
+              <button id="btn-imprimir-aluno" class="btn-peq" type="button">Ficha do aluno</button>
+              <button id="btn-imprimir-conselho" class="btn-peq" type="button">Resumo para conselho</button>
+              <button id="btn-csv" class="btn-peq" type="button">Exportar CSV</button>
+            </div>
+          </div>
+          <div id="resumo-numeros" class="resumo-numeros"></div>
+          <div class="filtros">
+            <select id="f-aluno" aria-label="Filtrar por aluno"></select>
+            <select id="f-periodo" aria-label="Filtrar por período">
+              <option value="">Todos os períodos</option>
+              <option value="1">1.º período</option>
+              <option value="2">2.º período</option>
+              <option value="3">3.º período</option>
+            </select>
+            <select id="f-tipo" aria-label="Filtrar por tipo">
+              <option value="">Todos os tipos</option>
+              <option value="comportamento">Comportamento</option>
+              <option value="evolucao">Evolução</option>
+              <option value="ocorrencia">Ocorrência</option>
+              <option value="nota">Nota rápida</option>
+            </select>
+          </div>
+          <ul id="lista-registos" class="registos"></ul>
+        </div>
+      </div>
+    </section>
 
-        <label for="c-enunciado">Enunciado ou critérios (opcional)</label>
-        <textarea id="c-enunciado" placeholder="Cola aqui as perguntas ou critérios de correção (se tiveres)"></textarea>
+    <!-- ===== FICHAS E TESTES ===== -->
+    <section id="secao-fichas" class="oculto">
+      <div class="card no-print">
+        <h1>Fichas e testes</h1>
+        <p class="sub">Alinhado com as Aprendizagens Essenciais · criar e corrigir em 1 minuto</p>
 
-        <label for="c-respostas">Respostas do aluno (texto)</label>
-        <textarea id="c-respostas" placeholder="Cola aqui as respostas do aluno ou envia foto abaixo"></textarea>
-
-        <div class="upload-box">
-          <strong>Foto do teste do aluno:</strong>
-          <input type="file" id="foto-teste" accept="image/*">
+        <div class="tabs">
+          <button id="tab-criar" class="tab ativa" onclick="mudarTab('criar')">Criar ficha / teste</button>
+          <button id="tab-corrigir" class="tab" onclick="mudarTab('corrigir')">Corrigir teste</button>
         </div>
 
-        <button id="btn-corrigir" class="btn-main" onclick="enviarPedido('corrigir')">Corrigir Teste Agora</button>
+        <div id="painel-criar">
+          <div class="grid">
+            <div>
+              <label for="ano">Ano de escolaridade</label>
+              <select id="ano">
+                <option>1.º ano</option><option>2.º ano</option><option>3.º ano</option>
+                <option>4.º ano</option><option selected>5.º ano</option><option>6.º ano</option>
+                <option>7.º ano</option><option>8.º ano</option><option>9.º ano</option>
+                <option>10.º ano</option><option>11.º ano</option><option>12.º ano</option>
+              </select>
+            </div>
+            <div>
+              <label for="tipo">Tipo de documento</label>
+              <select id="tipo">
+                <option>Ficha de Trabalho</option>
+                <option>Teste de Avaliação</option>
+                <option>Mini-Teste</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid">
+            <div>
+              <label for="disciplina">Disciplina</label>
+              <input type="text" id="disciplina" placeholder="Ex.: Português, Matemática...">
+            </div>
+            <div>
+              <label for="escala">Escala de cotações</label>
+              <select id="escala">
+                <option value="0 a 100%">0 a 100% (Básico)</option>
+                <option value="0 a 20 valores">0 a 20 valores (Secundário)</option>
+              </select>
+            </div>
+          </div>
+          <label for="tema">Tema ou texto de apoio</label>
+          <textarea id="tema" placeholder="Ex.: D. Afonso Henriques (ou cola aqui um texto do manual)"></textarea>
+          <div class="upload-box">
+            <strong>Opcional:</strong> foto de uma página do manual
+            <input type="file" id="foto-manual" accept="image/*">
+          </div>
+          <label class="check"><input type="checkbox" id="criterios" checked> Incluir critérios de correção e cotações</label>
+          <label class="check"><input type="checkbox" id="adaptada"> Incluir versão adaptada (alunos com dificuldades de aprendizagem)</label>
+          <button id="btn-criar" class="btn-main" onclick="enviarPedido('criar')">Gerar ficha</button>
+        </div>
+
+        <div id="painel-corrigir" class="oculto">
+          <div class="aviso">Privacidade: antes de fotografar, tapa o nome do aluno. A imagem é enviada para um serviço de IA para ser corrigida.</div>
+          <div class="grid">
+            <div>
+              <label for="c-ano">Ano de escolaridade</label>
+              <select id="c-ano">
+                <option>1.º ano</option><option>2.º ano</option><option>3.º ano</option>
+                <option>4.º ano</option><option selected>5.º ano</option><option>6.º ano</option>
+                <option>7.º ano</option><option>8.º ano</option><option>9.º ano</option>
+                <option>10.º ano</option><option>11.º ano</option><option>12.º ano</option>
+              </select>
+            </div>
+            <div>
+              <label for="c-escala">Escala de classificação</label>
+              <select id="c-escala">
+                <option value="0 a 100%">0 a 100%</option>
+                <option value="0 a 20 valores">0 a 20 valores</option>
+              </select>
+            </div>
+          </div>
+          <label for="c-disciplina">Disciplina</label>
+          <input type="text" id="c-disciplina" placeholder="Ex.: História, Ciências, Português...">
+          <label for="c-enunciado">Enunciado ou critérios (opcional)</label>
+          <textarea id="c-enunciado" placeholder="Cola aqui as perguntas ou critérios de correção (se tiveres)"></textarea>
+          <label for="c-respostas">Respostas do aluno (texto)</label>
+          <textarea id="c-respostas" placeholder="Cola aqui as respostas do aluno ou envia foto abaixo"></textarea>
+          <div class="upload-box">
+            <strong>Foto do teste do aluno:</strong>
+            <input type="file" id="foto-teste" accept="image/*">
+          </div>
+          <button id="btn-corrigir" class="btn-main" onclick="enviarPedido('corrigir')">Corrigir teste</button>
+        </div>
+
+        <div id="erro-box" class="erro-box" role="alert"></div>
       </div>
 
-      <div id="erro-box" class="erro-box"></div>
-    </div>
+      <div id="resultado" class="card">
+        <div class="acoes no-print">
+          <button id="btn-pdf" class="btn-sec" onclick="descarregarPDF()">Guardar PDF</button>
+          <button class="btn-sec" onclick="descarregarWord()">Descarregar Word (.doc)</button>
+          <button class="btn-sec" onclick="imprimirFicha()">Imprimir</button>
+        </div>
+        <div class="aviso-revisao no-print">Revê sempre as respostas e cotações geradas antes de distribuir aos alunos.</div>
+        <div id="conteudo-ficha"></div>
+      </div>
+    </section>
 
-    <div id="resultado" class="card">
-      <div class="acoes no-print">
-        <button id="btn-pdf" class="btn-sec btn-pdf" onclick="descarregarPDF()">Descarregar PDF</button>
-        <button class="btn-sec btn-word" onclick="descarregarWord()">Descarregar Word (.doc)</button>
-        <button class="btn-sec" onclick="window.print()">Imprimir</button>
-      </div>
-      <div class="aviso-revisao no-print">
-        Nota: revê sempre as respostas e cotações geradas antes de distribuir aos alunos.
-      </div>
-      <div id="conteudo-ficha"></div>
+    <p class="rodape-app no-print"><a href="/privacidade.html">Privacidade</a> · <a href="/termos.html">Termos</a> · Caderno de Turma</p>
+  </div>
+
+  <div id="impressao"></div>
+
+  <!-- Diálogo genérico -->
+  <div id="dialogo-fundo" class="dialogo-fundo no-print" role="dialog" aria-modal="true" aria-labelledby="dialogo-titulo">
+    <div class="dialogo">
+      <h2 id="dialogo-titulo"></h2>
+      <div id="dialogo-corpo"></div>
+      <div class="rodape" id="dialogo-rodape"></div>
     </div>
   </div>
 
-  <!-- Supabase Auth JS -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
   <script>
+    // ---------- Configuração ----------
+    const SUPABASE_URL = 'https://byhgsevckqbzgozajvpt.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_terXyzfAJPpiqhogvFcB0A_IsUgLU7R';
+    const LINKS_PAGAMENTO = { mensal: 'https://buy.stripe.com/9B6fZh65d0ug1wr61j0Fi03', anual: 'https://buy.stripe.com/3cI8wPeBJa4Q2Av61j0Fi04' };
+    const LINK_PORTAL = 'https://billing.stripe.com/p/login/4gM9ATeBJ5OAa2XexP0Fi00';
+    const VERSAO_PRIVACIDADE = '2027-01';
+
     let supabaseClient = null;
     let sessaoAtual = null;
+    let subAtual = null;
 
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const TIPOS = { comportamento: 'Comportamento', evolucao: 'Evolução', ocorrencia: 'Ocorrência', nota: 'Nota rápida' };
+    const FRASES = {
+      comportamento: ['Muito participativo', 'Conversa em excesso', 'Distraído', 'Ajudou colegas', 'Chegou atrasado', 'Sem material'],
+      evolucao: ['Melhorou na leitura', 'Mais autónomo', 'Resolve sem ajuda', 'Precisa de reforço', 'Progresso evidente'],
+      ocorrencia: ['Falta de TPC', 'Falta de material', 'Saída da sala', 'Conflito com colega', 'Contacto com EE'],
+      nota: ['Falar com o DT', 'Enviar recado ao EE', 'Rever na próxima aula']
+    };
+
+    function hojeISO() { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); }
+    function anoLetivoDe(data) { const d = new Date(data); const y = d.getFullYear(); return d.getMonth() >= 8 ? `${y}/${y + 1}` : `${y - 1}/${y}`; }
+    function periodoDe(data) { const m = new Date(data).getMonth(); if (m >= 8) return 1; if (m <= 2) return 2; return 3; }
+    function dataPT(iso) { const [y, m, d] = iso.split('-'); return `${d}/${m}/${y}`; }
+    function dataCurta(iso) { const [, m, d] = iso.split('-'); return `${d}/${m}`; }
+
+    // ---------- Diálogo ----------
+    function dialogo({ titulo, html, botoes }) {
+      return new Promise((resolve) => {
+        $('dialogo-titulo').textContent = titulo;
+        $('dialogo-corpo').innerHTML = html;
+        const rod = $('dialogo-rodape');
+        rod.innerHTML = '';
+        botoes.forEach((b) => {
+          const el = document.createElement('button');
+          el.type = 'button';
+          el.className = 'btn-peq ' + (b.classe || '');
+          el.textContent = b.texto;
+          el.onclick = async () => {
+            if (b.validar) { const ok = await b.validar(); if (!ok) return; }
+            fechar(); resolve(b.valor);
+          };
+          rod.appendChild(el);
+        });
+        const fundo = $('dialogo-fundo');
+        fundo.classList.add('aberto');
+        const foco = $('dialogo-corpo').querySelector('input, textarea, select');
+        setTimeout(() => { if (!$('dialogo-fundo').contains(document.activeElement)) (foco || rod.lastChild).focus(); }, 30);
+        function fechar() { fundo.classList.remove('aberto'); document.removeEventListener('keydown', esc_); }
+        function esc_(e) { if (e.key === 'Escape') { fechar(); resolve(null); } }
+        document.addEventListener('keydown', esc_);
+      });
+    }
+    function confirmar(titulo, texto, acao = 'Confirmar', perigo = false) {
+      return dialogo({ titulo, html: `<p>${esc(texto)}</p>`, botoes: [{ texto: 'Cancelar', valor: false }, { texto: acao, valor: true, classe: perigo ? 'primario perigo-bg' : 'primario' }] });
+    }
+
+    // ---------- Fichas (gerador existente) ----------
     function mudarTab(tab) {
-      document.getElementById('painel-criar').classList.toggle('oculto', tab !== 'criar');
-      document.getElementById('painel-corrigir').classList.toggle('oculto', tab !== 'corrigir');
-      document.getElementById('tab-criar').classList.toggle('ativa', tab === 'criar');
-      document.getElementById('tab-corrigir').classList.toggle('ativa', tab === 'corrigir');
+      $('painel-criar').classList.toggle('oculto', tab !== 'criar');
+      $('painel-corrigir').classList.toggle('oculto', tab !== 'corrigir');
+      $('tab-criar').classList.toggle('ativa', tab === 'criar');
+      $('tab-corrigir').classList.toggle('ativa', tab === 'corrigir');
       mostrarErro('');
     }
-
     function mostrarErro(msg) {
-      const box = document.getElementById('erro-box');
+      const box = $('erro-box');
       if (!msg) { box.style.display = 'none'; box.textContent = ''; return; }
-      box.textContent = msg;
-      box.style.display = 'block';
+      box.textContent = msg; box.style.display = 'block';
     }
-
     function lerImagemReduzida(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = (e) => {
           const img = new Image();
           img.onload = () => {
-            const max = 1200;
-            let w = img.width, h = img.height;
-            if (w > max || h > max) {
-              if (w > h) { h = Math.round(h * max / w); w = max; }
-              else { w = Math.round(w * max / h); h = max; }
-            }
-            const canvas = document.createElement('canvas');
-            canvas.width = w; canvas.height = h;
+            const max = 1200; let w = img.width, h = img.height;
+            if (w > max || h > max) { if (w > h) { h = Math.round(h * max / w); w = max; } else { w = Math.round(w * max / h); h = max; } }
+            const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h;
             canvas.getContext('2d').drawImage(img, 0, 0, w, h);
             const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
             resolve({ base64: dataUrl.split(',')[1], mime: 'image/jpeg' });
           };
-          img.onerror = reject;
-          img.src = e.target.result;
+          img.onerror = reject; img.src = e.target.result;
         };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
+        reader.onerror = reject; reader.readAsDataURL(file);
       });
     }
-
     function embrulharTabelas(container) {
       container.querySelectorAll('table').forEach((tabela) => {
         if (tabela.parentNode.classList && tabela.parentNode.classList.contains('table-wrap')) return;
-        const wrap = document.createElement('div');
-        wrap.className = 'table-wrap';
-        tabela.parentNode.insertBefore(wrap, tabela);
-        wrap.appendChild(tabela);
+        const wrap = document.createElement('div'); wrap.className = 'table-wrap';
+        tabela.parentNode.insertBefore(wrap, tabela); wrap.appendChild(tabela);
       });
     }
-
     async function enviarPedido(modo) {
       mostrarErro('');
-      const btn = document.getElementById(modo === 'criar' ? 'btn-criar' : 'btn-corrigir');
+      const btn = $(modo === 'criar' ? 'btn-criar' : 'btn-corrigir');
       const textoOriginal = btn.textContent;
-      const resDiv = document.getElementById('resultado');
-      const conteudo = document.getElementById('conteudo-ficha');
-
-      let dados = { modo };
-      let ficheiro = null;
-
+      const resDiv = $('resultado'); const conteudo = $('conteudo-ficha');
+      let dados = { modo }; let ficheiro = null;
       if (modo === 'criar') {
-        dados.ano = document.getElementById('ano').value;
-        dados.tipo = document.getElementById('tipo').value;
-        dados.disciplina = document.getElementById('disciplina').value.trim();
-        dados.escala = document.getElementById('escala').value;
-        dados.tema = document.getElementById('tema').value.trim();
-        dados.criterios = document.getElementById('criterios').checked;
-        dados.adaptada = document.getElementById('adaptada').checked;
-        ficheiro = document.getElementById('foto-manual').files[0];
-
-        if (!dados.disciplina || (!dados.tema && !ficheiro)) {
-          mostrarErro('Preenche a disciplina e o tema (ou anexa uma foto do manual).');
-          return;
-        }
+        dados.ano = $('ano').value; dados.tipo = $('tipo').value; dados.disciplina = $('disciplina').value.trim();
+        dados.escala = $('escala').value; dados.tema = $('tema').value.trim();
+        dados.criterios = $('criterios').checked; dados.adaptada = $('adaptada').checked;
+        ficheiro = $('foto-manual').files[0];
+        if (!dados.disciplina || (!dados.tema && !ficheiro)) { mostrarErro('Preenche a disciplina e o tema (ou anexa uma foto do manual).'); return; }
       } else {
-        dados.ano = document.getElementById('c-ano').value;
-        dados.escala = document.getElementById('c-escala').value;
-        dados.disciplina = document.getElementById('c-disciplina').value.trim();
-        dados.enunciado = document.getElementById('c-enunciado').value.trim();
-        dados.respostas = document.getElementById('c-respostas').value.trim();
-        ficheiro = document.getElementById('foto-teste').files[0];
-
-        if (!dados.respostas && !ficheiro) {
-          mostrarErro('Cola as respostas do aluno ou anexa uma foto do teste.');
-          return;
-        }
+        dados.ano = $('c-ano').value; dados.escala = $('c-escala').value; dados.disciplina = $('c-disciplina').value.trim();
+        dados.enunciado = $('c-enunciado').value.trim(); dados.respostas = $('c-respostas').value.trim();
+        ficheiro = $('foto-teste').files[0];
+        if (!dados.respostas && !ficheiro) { mostrarErro('Cola as respostas do aluno ou anexa uma foto do teste.'); return; }
       }
-
-      if (!supabaseClient) {
-        mostrarErro('Módulo de autenticação indisponível. Recarrega a página.');
-        return;
-      }
-
+      if (!supabaseClient) { mostrarErro('Módulo de autenticação indisponível. Recarrega a página.'); return; }
       btn.disabled = true;
       btn.textContent = modo === 'criar' ? 'A gerar ficha...' : 'A corrigir teste...';
-
       try {
         const { data: sessData, error: sessError } = await supabaseClient.auth.getSession();
         const session = sessData ? sessData.session : null;
-        if (sessError || !session || !session.access_token) {
-          mostrarLogin();
-          throw new Error('Sessão expirada. Volta a iniciar sessão.');
-        }
-
-        if (ficheiro) {
-          const img = await lerImagemReduzida(ficheiro);
-          dados.imagemBase64 = img.base64;
-          dados.imagemMime = img.mime;
-        }
-
+        if (sessError || !session || !session.access_token) { mostrarLogin(); throw new Error('Sessão expirada. Volta a iniciar sessão.'); }
+        if (ficheiro) { const img = await lerImagemReduzida(ficheiro); dados.imagemBase64 = img.base64; dados.imagemMime = img.mime; }
         const resp = await fetch('/.netlify/functions/gerar', {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + session.access_token
-          },
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + session.access_token },
           body: JSON.stringify(dados)
         });
         const data = await resp.json().catch(() => ({}));
-
         if (!resp.ok) {
-          if (resp.status === 401) {
-            mostrarLogin();
-          } else if (resp.status === 403) {
-            mostrarPaywall(session, data.error || 'Acesso reservado a subscritores ativos.');
-          }
+          if (resp.status === 401) mostrarLogin();
+          else if (resp.status === 403) mostrarPaywall(session, data.error || 'Acesso reservado a subscritores ativos.');
           throw new Error(data.error || 'Erro ao comunicar com o servidor.');
         }
-
-        conteudo.innerHTML = data.ficha || data.html;
+        const html = data.ficha || data.html || '';
+        conteudo.innerHTML = window.DOMPurify ? DOMPurify.sanitize(html) : html;
         embrulharTabelas(conteudo);
         resDiv.style.display = 'block';
         resDiv.scrollIntoView({ behavior: 'smooth' });
       } catch (err) {
         mostrarErro(err.message);
       } finally {
-        btn.disabled = false;
-        btn.textContent = textoOriginal;
+        btn.disabled = false; btn.textContent = textoOriginal;
       }
     }
-
+    function imprimirFicha() { document.body.classList.remove('imprimir-caderno'); window.print(); }
     function descarregarPDF() {
-      const conteudo = document.getElementById('conteudo-ficha');
-      if (!conteudo || !conteudo.textContent.trim()) {
-        mostrarErro('Não há conteúdo para exportar para PDF.');
+      const conteudo = $('conteudo-ficha');
+      if (!conteudo || !conteudo.textContent.trim()) { mostrarErro('Não há conteúdo para exportar para PDF.'); return; }
+      imprimirFicha();
+    }
+    function descarregarWord() {
+      const htmlConteudo = $('conteudo-ficha').innerHTML;
+      const doc = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.5;}table{border-collapse:collapse;width:100%;}th,td{border:1px solid #999;padding:6px;vertical-align:top;}</style></head><body>${htmlConteudo}</body></html>`;
+      descarregar(new Blob(['\ufeff', doc], { type: 'application/msword' }), 'documento-professor.doc');
+    }
+    function descarregar(blob, nome) {
+      const url = URL.createObjectURL(blob); const a = document.createElement('a');
+      a.href = url; a.download = nome; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    // ---------- Caderno ----------
+    const estado = { turmas: [], alunos: [], registos: [], anoLetivo: anoLetivoDe(new Date()), turmaId: null, alunoSel: null, tipoSel: 'comportamento' };
+    const db = () => supabaseClient;
+
+    function erroAmigavel(error) {
+      const m = (error && error.message) || String(error);
+      if (/row-level security/i.test(m)) return 'Sem permissão para gravar. Confirma que a tua assinatura está ativa.';
+      if (/Failed to fetch|NetworkError/i.test(m)) return 'Sem ligação à internet. Tenta novamente.';
+      if (/check constraint/i.test(m)) return 'Algum campo tem um formato inválido.';
+      return m;
+    }
+
+    function preencherAnos() {
+      const anos = new Set(estado.turmas.map((t) => t.ano_letivo));
+      anos.add(anoLetivoDe(new Date()));
+      const lista = [...anos].sort().reverse();
+      $('sel-ano').innerHTML = lista.map((a) => `<option value="${esc(a)}">${esc(a)}</option>`).join('');
+      if (!lista.includes(estado.anoLetivo)) estado.anoLetivo = lista[0];
+      $('sel-ano').value = estado.anoLetivo;
+    }
+    function turmasDoAno() { return estado.turmas.filter((t) => t.ano_letivo === estado.anoLetivo); }
+    function preencherTurmas() {
+      const lista = turmasDoAno();
+      $('sel-turma').innerHTML = lista.length
+        ? lista.map((t) => `<option value="${t.id}">${esc(t.nome)}${t.disciplina ? ' · ' + esc(t.disciplina) : ''}</option>`).join('')
+        : '<option value="">Sem turmas neste ano</option>';
+      if (!lista.find((t) => t.id === estado.turmaId)) {
+        const guardada = localStorage.getItem('ct_turma');
+        estado.turmaId = (lista.find((t) => t.id === guardada) || lista[0] || {}).id || null;
+      }
+      $('sel-turma').value = estado.turmaId || '';
+      $('caderno-vazio').classList.toggle('oculto', estado.turmas.length > 0);
+      $('caderno-conteudo').classList.toggle('oculto', !estado.turmaId);
+    }
+
+    async function carregarTurmas() {
+      const { data, error } = await db().from('turmas').select('id, ano_letivo, nome, disciplina, arquivada, criado_em').order('ano_letivo', { ascending: false }).order('nome');
+      if (error) { $('feedback-registo').textContent = erroAmigavel(error); return; }
+      estado.turmas = data || [];
+      preencherAnos(); preencherTurmas();
+      await carregarTurma();
+    }
+
+    async function carregarTurma() {
+      estado.alunos = []; estado.registos = []; estado.alunoSel = null;
+      if (!estado.turmaId) { render(); return; }
+      localStorage.setItem('ct_turma', estado.turmaId);
+      const [a, r] = await Promise.all([
+        db().from('alunos').select('id, numero, nome').eq('turma_id', estado.turmaId).order('numero', { nullsFirst: false }).order('nome'),
+        db().from('registos').select('id, aluno_id, data, periodo, tipo, texto, criado_em').eq('turma_id', estado.turmaId).order('data', { ascending: false }).order('criado_em', { ascending: false }).limit(5000)
+      ]);
+      if (a.error || r.error) { $('feedback-registo').textContent = erroAmigavel(a.error || r.error); }
+      estado.alunos = a.data || []; estado.registos = r.data || [];
+      render();
+    }
+
+    function nomeAluno(id) {
+      if (!id) return 'Turma';
+      const a = estado.alunos.find((x) => x.id === id);
+      return a ? (a.numero ? a.numero + '. ' : '') + a.nome : 'Aluno removido';
+    }
+
+    function render() {
+      // chips de alunos
+      const grid = $('alunos-grid');
+      $('sem-alunos').classList.toggle('oculto', estado.alunos.length > 0);
+      grid.innerHTML = `<button type="button" class="chip turma ${estado.alunoSel === 'turma' ? 'sel' : ''}" data-id="turma">Turma toda</button>` +
+        estado.alunos.map((a) => `<button type="button" class="chip ${estado.alunoSel === a.id ? 'sel' : ''}" data-id="${a.id}">${a.numero ? `<span class="n">${a.numero}</span>` : ''}${esc(a.nome)}</button>`).join('');
+      // frases
+      $('frases').innerHTML = FRASES[estado.tipoSel].map((f) => `<button type="button" class="frase">${esc(f)}</button>`).join('');
+      // filtro aluno
+      const fa = $('f-aluno'); const atual = fa.value;
+      fa.innerHTML = '<option value="">Todos os alunos</option><option value="turma">Só registos da turma</option>' + estado.alunos.map((a) => `<option value="${a.id}">${esc(nomeAluno(a.id))}</option>`).join('');
+      fa.value = [...fa.options].some((o) => o.value === atual) ? atual : '';
+      renderHistorico();
+    }
+
+    function registosFiltrados() {
+      const fa = $('f-aluno').value, fp = $('f-periodo').value, ft = $('f-tipo').value;
+      return estado.registos.filter((r) =>
+        (!fa || (fa === 'turma' ? !r.aluno_id : r.aluno_id === fa)) &&
+        (!fp || String(r.periodo) === fp) &&
+        (!ft || r.tipo === ft));
+    }
+
+    function renderHistorico() {
+      const lista = registosFiltrados();
+      const cont = { comportamento: 0, evolucao: 0, ocorrencia: 0, nota: 0 };
+      lista.forEach((r) => cont[r.tipo]++);
+      $('resumo-numeros').innerHTML = Object.entries(TIPOS).map(([k, v]) => `<div><strong>${cont[k]}</strong><span>${v}</span></div>`).join('');
+      const ul = $('lista-registos');
+      if (!lista.length) {
+        ul.innerHTML = `<li class="vazio"><p style="margin:0">${estado.registos.length ? 'Nenhum registo com estes filtros.' : 'Ainda não há registos nesta turma. O primeiro demora 5 segundos.'}</p></li>`;
         return;
       }
+      ul.innerHTML = lista.slice(0, 300).map((r) => `
+        <li class="registo">
+          <span class="data" title="${dataPT(r.data)} · ${r.periodo}.º período">${dataCurta(r.data)}<br>${r.periodo}.º P</span>
+          <div class="txt"><span class="quem">${esc(nomeAluno(r.aluno_id))}</span><span class="etq ${r.tipo}">${TIPOS[r.tipo]}</span>${esc(r.texto)}</div>
+          <button class="apagar" type="button" data-apagar="${r.id}" aria-label="Apagar registo" title="Apagar">×</button>
+        </li>`).join('') + (lista.length > 300 ? `<li class="muted" style="text-align:center">A mostrar 300 de ${lista.length}. Usa os filtros ou exporta para ver tudo.</li>` : '');
+    }
+
+    async function guardarRegisto() {
+      const fb = $('feedback-registo');
+      const texto = $('txt-registo').value.trim();
+      if (!estado.alunoSel) { fb.textContent = 'Escolhe primeiro o aluno (ou "Turma toda").'; return; }
+      if (!texto) { fb.textContent = 'Escreve o registo ou toca numa frase rápida.'; $('txt-registo').focus(); return; }
+      const data = $('data-registo').value || hojeISO();
+      const periodo = Number($('sel-periodo').value);
+      const btn = $('btn-guardar-registo'); btn.disabled = true; btn.textContent = 'A guardar...';
+      const novo = { turma_id: estado.turmaId, aluno_id: estado.alunoSel === 'turma' ? null : estado.alunoSel, data, periodo, tipo: estado.tipoSel, texto };
+      const { data: ins, error } = await db().from('registos').insert(novo).select('id, aluno_id, data, periodo, tipo, texto, criado_em').single();
+      btn.disabled = false; btn.textContent = 'Guardar registo';
+      if (error) { fb.textContent = erroAmigavel(error); return; }
+      estado.registos.unshift(ins);
+      estado.registos.sort((a, b) => (b.data.localeCompare(a.data)) || (b.criado_em.localeCompare(a.criado_em)));
+      $('txt-registo').value = '';
+      fb.textContent = `Guardado: ${nomeAluno(ins.aluno_id)} · ${TIPOS[ins.tipo]}`;
+      renderHistorico();
+      setTimeout(() => { if (fb.textContent.startsWith('Guardado')) fb.textContent = ''; }, 4000);
+    }
+
+    async function apagarRegisto(id) {
+      const ok = await confirmar('Apagar registo', 'Este registo vai ser apagado definitivamente.', 'Apagar', true);
+      if (!ok) return;
+      const { error } = await db().from('registos').delete().eq('id', id);
+      if (error) { $('feedback-registo').textContent = erroAmigavel(error); return; }
+      estado.registos = estado.registos.filter((r) => r.id !== id);
+      renderHistorico();
+    }
+
+    function lerAlunosColados(txt) {
+      return txt.split(/\r?\n/).map((l) => l.trim()).filter(Boolean).map((l, i) => {
+        const m = l.match(/^(\d{1,2})[\s.\-–)]+(.+)$/);
+        return m ? { numero: Number(m[1]), nome: m[2].trim().slice(0, 60) } : { numero: null, nome: l.slice(0, 60) };
+      });
+    }
+
+    async function novaTurma() {
+      const anoSug = anoLetivoDe(new Date());
+      const res = await dialogo({
+        titulo: 'Nova turma',
+        html: `
+          <div class="grid" style="margin-bottom:0">
+            <div><label for="d-nome">Turma</label><input type="text" id="d-nome" maxlength="40" placeholder="Ex.: 7.º B"></div>
+            <div><label for="d-ano">Ano letivo</label><input type="text" id="d-ano" value="${anoSug}" placeholder="2026/2027"></div>
+          </div>
+          <label for="d-disc">Disciplina</label><input type="text" id="d-disc" maxlength="60" placeholder="Ex.: Matemática">
+          <label for="d-alunos">Alunos (um por linha, opcional)</label>
+          <textarea id="d-alunos" placeholder="1 Ana&#10;2 Bruno&#10;3 Carolina"></textarea>
+          <p class="muted">Basta o número e o primeiro nome. Podes adicionar mais tarde.</p>
+          <div id="d-erro" class="auth-erro"></div>`,
+        botoes: [{ texto: 'Cancelar', valor: null }, {
+          texto: 'Criar turma', classe: 'primario', valor: 'ok',
+          validar: async () => {
+            const nome = $('d-nome').value.trim(), ano = $('d-ano').value.trim(), disc = $('d-disc').value.trim();
+            const err = (m) => { $('d-erro').textContent = m; $('d-erro').style.display = 'block'; return false; };
+            if (!nome) return err('Indica o nome da turma.');
+            if (!/^\d{4}\/\d{4}$/.test(ano)) return err('O ano letivo deve ter o formato 2026/2027.');
+            const { data: t, error } = await db().from('turmas').insert({ nome, ano_letivo: ano, disciplina: disc || null }).select().single();
+            if (error) return err(erroAmigavel(error));
+            const alunos = lerAlunosColados($('d-alunos').value).map((a) => ({ ...a, turma_id: t.id }));
+            if (alunos.length) { const r = await db().from('alunos').insert(alunos); if (r.error) return err('Turma criada, mas os alunos não foram gravados: ' + erroAmigavel(r.error)); }
+            estado.anoLetivo = ano; estado.turmaId = t.id;
+            return true;
+          }
+        }]
+      });
+      if (res) await carregarTurmas();
+    }
+
+    async function gerirAlunos() {
+      const turma = estado.turmas.find((t) => t.id === estado.turmaId);
+      if (!turma) return;
+      const linhas = estado.alunos.map((a) => `
+        <li style="display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none;padding:6px 0;border-bottom:1px solid var(--linha)">
+          <span>${esc(nomeAluno(a.id))}</span>
+          <button class="btn-peq perigo" type="button" data-remover="${a.id}">Remover</button>
+        </li>`).join('');
+      const res = await dialogo({
+        titulo: `Alunos · ${turma.nome}`,
+        html: `
+          <ul style="padding:0;margin:0 0 14px;max-height:220px;overflow-y:auto" id="d-lista">${linhas || '<li class="muted" style="list-style:none">Sem alunos.</li>'}</ul>
+          <label for="d-novos">Adicionar alunos (um por linha)</label>
+          <textarea id="d-novos" placeholder="12 Diogo&#10;13 Eva"></textarea>
+          <div id="d-erro" class="auth-erro"></div>
+          <hr style="border:none;border-top:1px solid var(--linha);margin:14px 0">
+          <button class="btn-peq perigo" type="button" id="d-apagar-turma">Apagar esta turma e todos os registos</button>`,
+        botoes: [{ texto: 'Fechar', valor: null }, {
+          texto: 'Adicionar', classe: 'primario', valor: 'ok',
+          validar: async () => {
+            const novos = lerAlunosColados($('d-novos').value).map((a) => ({ ...a, turma_id: estado.turmaId }));
+            if (!novos.length) { $('d-erro').textContent = 'Escreve pelo menos um aluno.'; $('d-erro').style.display = 'block'; return false; }
+            const { error } = await db().from('alunos').insert(novos);
+            if (error) { $('d-erro').textContent = erroAmigavel(error); $('d-erro').style.display = 'block'; return false; }
+            return true;
+          }
+        }]
+      });
+      if (res) await carregarTurma();
+    }
+
+    async function removerAluno(id) {
+      $('dialogo-fundo').classList.remove('aberto');
+      const ok = await confirmar('Remover aluno', `Remover ${nomeAluno(id)} e todos os seus registos? Esta ação não pode ser desfeita.`, 'Remover', true);
+      if (!ok) return;
+      const { error } = await db().from('alunos').delete().eq('id', id);
+      if (error) { $('feedback-registo').textContent = erroAmigavel(error); return; }
+      await carregarTurma();
+    }
+
+    async function apagarTurma() {
+      $('dialogo-fundo').classList.remove('aberto');
+      const t = estado.turmas.find((x) => x.id === estado.turmaId);
+      const ok = await confirmar('Apagar turma', `Apagar a turma ${t ? t.nome : ''} (${estado.alunos.length} alunos, ${estado.registos.length} registos)? Recomendamos exportar o CSV antes. Esta ação não pode ser desfeita.`, 'Apagar turma', true);
+      if (!ok) return;
+      const { error } = await db().from('turmas').delete().eq('id', estado.turmaId);
+      if (error) { $('feedback-registo').textContent = erroAmigavel(error); return; }
+      estado.turmaId = null; localStorage.removeItem('ct_turma');
+      await carregarTurmas();
+    }
+
+    // ---------- Exportação ----------
+    function cabecalhoImpressao(titulo) {
+      const t = estado.turmas.find((x) => x.id === estado.turmaId) || {};
+      return `<h1>${esc(titulo)}</h1><div class="meta">Turma ${esc(t.nome || '')}${t.disciplina ? ' · ' + esc(t.disciplina) : ''} · Ano letivo ${esc(t.ano_letivo || '')} · Emitido a ${dataPT(hojeISO())} por ${esc(sessaoAtual?.user?.email || '')}</div>`;
+    }
+    const rodapeConf = '<p class="conf">Documento confidencial com dados pessoais de alunos. Para uso interno da escola (RGPD). Não partilhar fora dos órgãos competentes.</p>';
+    function imprimirHTML(html) {
+      $('impressao').innerHTML = html;
+      document.body.classList.add('imprimir-caderno');
+      const limpar = () => { document.body.classList.remove('imprimir-caderno'); window.removeEventListener('afterprint', limpar); };
+      window.addEventListener('afterprint', limpar);
       window.print();
+      setTimeout(limpar, 1500);
+    }
+    function tabelaRegistos(lista, comAluno) {
+      if (!lista.length) return '<p>Sem registos.</p>';
+      return `<table><thead><tr><th style="width:70pt">Data</th>${comAluno ? '<th style="width:110pt">Aluno</th>' : ''}<th style="width:80pt">Tipo</th><th>Registo</th></tr></thead><tbody>` +
+        lista.slice().sort((a, b) => a.data.localeCompare(b.data)).map((r) => `<tr><td>${dataPT(r.data)}</td>${comAluno ? `<td>${esc(nomeAluno(r.aluno_id))}</td>` : ''}<td>${TIPOS[r.tipo]}</td><td>${esc(r.texto)}</td></tr>`).join('') + '</tbody></table>';
+    }
+    async function imprimirAluno() {
+      let alunoId = $('f-aluno').value;
+      if (!alunoId || alunoId === 'turma') {
+        if (!estado.alunos.length) { $('feedback-registo').textContent = 'Esta turma não tem alunos.'; return; }
+        alunoId = await dialogo({
+          titulo: 'Ficha do aluno',
+          html: `<label for="d-al">Aluno</label><select id="d-al">${estado.alunos.map((a) => `<option value="${a.id}">${esc(nomeAluno(a.id))}</option>`).join('')}</select>`,
+          botoes: [{ texto: 'Cancelar', valor: null }, { texto: 'Imprimir / PDF', classe: 'primario', valor: '__sel', validar: async () => { window.__al = $('d-al').value; return true; } }]
+        });
+        if (!alunoId) return;
+        alunoId = window.__al;
+      }
+      const regs = estado.registos.filter((r) => r.aluno_id === alunoId);
+      let html = cabecalhoImpressao(`Registo individual · ${nomeAluno(alunoId)}`);
+      [1, 2, 3].forEach((p) => {
+        const rp = regs.filter((r) => r.periodo === p);
+        if (rp.length) html += `<h2>${p}.º período</h2>` + tabelaRegistos(rp, false);
+      });
+      if (!regs.length) html += '<p>Sem registos para este aluno.</p>';
+      imprimirHTML(html + rodapeConf);
+    }
+    function imprimirConselho() {
+      const p = Number($('f-periodo').value || $('sel-periodo').value);
+      const regs = estado.registos.filter((r) => r.periodo === p);
+      let html = cabecalhoImpressao(`Resumo para conselho de turma · ${p}.º período`);
+      html += '<table><thead><tr><th>Aluno</th><th>Comport.</th><th>Evolução</th><th>Ocorrências</th><th>Notas</th><th>Registos mais recentes</th></tr></thead><tbody>';
+      estado.alunos.forEach((a) => {
+        const ra = regs.filter((r) => r.aluno_id === a.id);
+        const c = (t) => ra.filter((r) => r.tipo === t).length;
+        const recentes = ra.slice(0, 3).map((r) => `${dataCurta(r.data)} ${TIPOS[r.tipo]}: ${esc(r.texto)}`).join('<br>');
+        html += `<tr><td>${esc(nomeAluno(a.id))}</td><td>${c('comportamento')}</td><td>${c('evolucao')}</td><td>${c('ocorrencia')}</td><td>${c('nota')}</td><td>${recentes || '—'}</td></tr>`;
+      });
+      html += '</tbody></table>';
+      const rt = regs.filter((r) => !r.aluno_id);
+      if (rt.length) html += '<h2>Registos da turma</h2>' + tabelaRegistos(rt, false);
+      imprimirHTML(html + rodapeConf);
+    }
+    function csvLinha(v) { return v.map((x) => `"${String(x ?? '').replace(/"/g, '""')}"`).join(';'); }
+    function exportarCSV() {
+      const t = estado.turmas.find((x) => x.id === estado.turmaId) || {};
+      const linhas = [csvLinha(['Ano letivo', 'Turma', 'Disciplina', 'Data', 'Período', 'Aluno', 'Tipo', 'Registo'])];
+      registosFiltrados().slice().sort((a, b) => a.data.localeCompare(b.data)).forEach((r) => linhas.push(csvLinha([t.ano_letivo, t.nome, t.disciplina, dataPT(r.data), r.periodo, nomeAluno(r.aluno_id), TIPOS[r.tipo], r.texto])));
+      descarregar(new Blob(['\ufeff' + linhas.join('\r\n')], { type: 'text/csv;charset=utf-8' }), `caderno-${(t.nome || 'turma').replace(/[^\w\-]+/g, '_')}-${(t.ano_letivo || '').replace('/', '-')}.csv`);
+    }
+    async function exportarTudo() {
+      fecharMenu();
+      const [t, a, r] = await Promise.all([db().from('turmas').select('*'), db().from('alunos').select('*'), db().from('registos').select('*').limit(50000)]);
+      if (t.error || a.error || r.error) { dialogo({ titulo: 'Exportação falhou', html: `<p>${esc(erroAmigavel(t.error || a.error || r.error))}</p>`, botoes: [{ texto: 'Fechar', valor: true }] }); return; }
+      const dados = { exportado_em: new Date().toISOString(), conta: sessaoAtual?.user?.email, turmas: t.data, alunos: a.data, registos: r.data };
+      descarregar(new Blob([JSON.stringify(dados, null, 2)], { type: 'application/json' }), `caderno-de-turma-dados-${hojeISO()}.json`);
     }
 
-    function descarregarWord() {
-      const htmlConteudo = document.getElementById('conteudo-ficha').innerHTML;
-      const doc = `
-        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
-        <head><meta charset='utf-8'><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.5;}table{border-collapse:collapse;width:100%;}th,td{border:1px solid #999;padding:6px;vertical-align:top;}</style></head>
-        <body>${htmlConteudo}</body></html>`;
-      const blob = new Blob(['\ufeff', doc], { type: 'application/msword' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'documento-professor.doc';
-      a.click();
-      URL.revokeObjectURL(url);
+    // ---------- Privacidade ----------
+    async function mostrarRegrasPrivacidade(obrigatorio) {
+      fecharMenu();
+      const ok = await dialogo({
+        titulo: 'Antes de começar: dados dos alunos',
+        html: `<p>Estás a registar dados pessoais de menores. Para cumprir o RGPD e as regras da tua escola:</p>
+          <ul>
+            <li>Usa só o <strong>número e o primeiro nome</strong> do aluno. Não precisas de apelidos, datas de nascimento ou contactos.</li>
+            <li><strong>Não registes</strong> dados de saúde, diagnósticos, religião, origem étnica, situação familiar ou social.</li>
+            <li>Escreve factos observáveis ("não trouxe o material"), não juízos sobre a pessoa.</li>
+            <li>Segue as orientações do teu agrupamento e do encarregado de proteção de dados (EPD).</li>
+            <li>No fim do ano, exporta o que precisares e apaga as turmas que já não usas.</li>
+          </ul>
+          <p>Os teus registos só são visíveis para ti, ficam guardados na União Europeia e podes exportá-los ou apagá-los quando quiseres. <a href="/privacidade.html" target="_blank" rel="noopener">Política de privacidade</a>.</p>`,
+        botoes: obrigatorio ? [{ texto: 'Compreendo e aceito', classe: 'primario', valor: true }] : [{ texto: 'Fechar', valor: true }]
+      });
+      if (ok) localStorage.setItem('ct_privacidade', VERSAO_PRIVACIDADE);
     }
 
-    // --- Autenticação Google e verificação de subscrição (Supabase) ---
-    const overlay = document.getElementById('auth-overlay');
-    const paywallOverlay = document.getElementById('paywall-overlay');
-    const paywallEmail = document.getElementById('paywall-email');
-    const paywallMsg = document.getElementById('paywall-msg');
-    const btnVerificarPlano = document.getElementById('btn-verificar-plano');
-    const appContainer = document.getElementById('app-container');
-    const userBar = document.getElementById('user-bar');
-    const userEmail = document.getElementById('user-email');
-    const authErro = document.getElementById('auth-erro');
-    const btnGoogle = document.getElementById('btn-google-login');
-    const btnGoogleText = document.getElementById('btn-google-text');
-
-    function mostrarErroAuth(msg) {
-      if (!msg) { authErro.style.display = 'none'; authErro.textContent = ''; return; }
-      authErro.textContent = msg;
-      authErro.style.display = 'block';
+    // ---------- Navegação ----------
+    function irPara(secao) {
+      $('secao-caderno').classList.toggle('oculto', secao !== 'caderno');
+      $('secao-fichas').classList.toggle('oculto', secao !== 'fichas');
+      $('nav-caderno').classList.toggle('ativa', secao === 'caderno');
+      $('nav-fichas').classList.toggle('ativa', secao === 'fichas');
+      localStorage.setItem('ct_secao', secao);
     }
+    function fecharMenu() { $('menu').classList.remove('aberto'); $('btn-conta').setAttribute('aria-expanded', 'false'); }
+
+    // ---------- Autenticação e subscrição ----------
+    const overlay = $('auth-overlay'), paywallOverlay = $('paywall-overlay'), appContainer = $('app-container');
+    function mostrarErroAuth(msg) { const e = $('auth-erro'); e.textContent = msg || ''; e.style.display = msg ? 'block' : 'none'; }
+
+    function linkPortal(email) { return LINK_PORTAL + (email ? '?prefilled_email=' + encodeURIComponent(email) : ''); }
 
     function mostrarLogin() {
       sessaoAtual = null;
-      overlay.style.display = 'flex';
-      paywallOverlay.style.display = 'none';
-      appContainer.style.display = 'none';
-      userBar.style.display = 'none';
-      document.getElementById('resultado').style.display = 'none';
-      document.getElementById('conteudo-ficha').innerHTML = '';
+      overlay.style.display = 'flex'; paywallOverlay.style.display = 'none';
+      appContainer.style.display = 'none'; $('topo').style.display = 'none';
+      $('resultado').style.display = 'none'; $('conteudo-ficha').innerHTML = '';
       mostrarErro('');
-      btnGoogle.disabled = false;
-      btnGoogleText.textContent = 'Entrar com Google';
+      $('btn-google-login').disabled = false; $('btn-google-text').textContent = 'Entrar com Google';
     }
 
-    function mostrarPaywall(session, msg) {
-      overlay.style.display = 'none';
-      appContainer.style.display = 'none';
-      userBar.style.display = 'none';
+    function mostrarPaywall(session, msg, ok) {
+      overlay.style.display = 'none'; appContainer.style.display = 'none'; $('topo').style.display = 'none';
       paywallOverlay.style.display = 'flex';
-      paywallEmail.textContent = session && session.user ? (session.user.email || 'Utilizador') : '';
-      if (msg) {
-        paywallMsg.textContent = msg;
-        paywallMsg.style.display = 'block';
-      } else {
-        paywallMsg.style.display = 'none';
-        paywallMsg.textContent = '';
-      }
+      const email = session && session.user ? (session.user.email || '') : '';
+      $('paywall-email').textContent = email ? 'Conta: ' + email : '';
+      const params = new URLSearchParams();
+      if (session && session.user) params.set('client_reference_id', session.user.id);
+      if (email) params.set('prefilled_email', email);
+      params.set('locale', 'pt');
+      const atualizarBotao = () => {
+        const plano = (document.querySelector('input[name="plano"]:checked') || {}).value || 'anual';
+        $('btn-assinar').href = LINKS_PAGAMENTO[plano] + '?' + params.toString();
+        $('btn-assinar').textContent = plano === 'anual' ? 'Assinar plano anual · 79 €' : 'Assinar plano mensal · 9,90 €';
+      };
+      document.querySelectorAll('input[name="plano"]').forEach((r) => r.onchange = atualizarBotao);
+      atualizarBotao();
+      $('link-portal-paywall').href = linkPortal(email);
+      const pm = $('paywall-msg'); pm.textContent = msg || ''; pm.style.display = msg ? 'block' : 'none';
+      const po = $('paywall-ok'); po.textContent = ok || ''; po.style.display = ok ? 'block' : 'none';
     }
 
+    let appIniciada = false;
     function mostrarApp(session) {
-      overlay.style.display = 'none';
-      paywallOverlay.style.display = 'none';
-      appContainer.style.display = 'block';
-      userBar.style.display = 'flex';
-      userEmail.textContent = session.user.email || 'Utilizador';
+      overlay.style.display = 'none'; paywallOverlay.style.display = 'none';
+      appContainer.style.display = 'block'; $('topo').style.display = 'block';
+      const email = session.user.email || 'Professor';
+      $('user-email').textContent = email; $('menu-email').textContent = email;
+      $('avatar').textContent = (email[0] || 'P').toUpperCase();
+      $('link-portal').href = linkPortal(session.user.email);
+      let plano = 'Assinatura ativa';
+      if (subAtual && subAtual.estado === 'cancela_no_fim' && subAtual.plano_ate) plano = 'Termina a ' + new Date(subAtual.plano_ate).toLocaleDateString('pt-PT');
+      if (subAtual && subAtual.estado === 'past_due') plano = 'Pagamento em atraso: atualiza o cartão';
+      $('menu-plano').textContent = plano;
       mostrarErroAuth('');
+      if (!appIniciada) {
+        appIniciada = true;
+        irPara(localStorage.getItem('ct_secao') === 'fichas' ? 'fichas' : 'caderno');
+        $('data-registo').value = hojeISO();
+        $('sel-periodo').value = String(periodoDe(new Date()));
+        carregarTurmas();
+        if (localStorage.getItem('ct_privacidade') !== VERSAO_PRIVACIDADE) setTimeout(() => mostrarRegrasPrivacidade(true), 300);
+      }
     }
 
-    async function verificarSubscricao(session) {
-      if (!session || !session.user) {
-        mostrarLogin();
-        return;
-      }
+    async function lerSubscricao(userId) {
+      return db().from('subscricoes').select('ativo, plano_ate, estado').eq('user_id', userId).maybeSingle();
+    }
+
+    async function verificarSubscricao(session, opcoes = {}) {
+      if (!session || !session.user) { mostrarLogin(); return; }
       sessaoAtual = session;
       const userId = session.user.id;
-
       try {
-        const { data: sub, error } = await supabaseClient
-          .from('subscricoes')
-          .select('ativo, plano_ate')
-          .eq('user_id', userId)
-          .maybeSingle();
-
+        const { data: sub, error } = await lerSubscricao(userId);
         if (!sessaoAtual || !sessaoAtual.user || sessaoAtual.user.id !== userId) return;
-
-        if (error) {
-          mostrarPaywall(session, 'Não foi possível verificar o plano: ' + error.message);
-          return;
-        }
-
+        if (error) { mostrarPaywall(session, 'Não foi possível verificar o plano: ' + error.message); return; }
+        subAtual = sub;
         const ativo = sub && sub.ativo === true;
         const dentroDaValidade = !sub || !sub.plano_ate || new Date(sub.plano_ate).getTime() > Date.now();
-
-        if (ativo && dentroDaValidade) {
-          mostrarApp(session);
-        } else if (ativo && !dentroDaValidade) {
-          mostrarPaywall(session, 'A tua subscrição expirou. Renova para continuar a usar a app.');
-        } else {
-          mostrarPaywall(session, '');
-        }
+        if (ativo && dentroDaValidade) mostrarApp(session);
+        else if (ativo && !dentroDaValidade) mostrarPaywall(session, 'A tua assinatura terminou. Renova para continuares a usar o caderno. Os teus registos continuam guardados.');
+        else if (opcoes.aguardarPagamento) aguardarPagamento(session);
+        else mostrarPaywall(session, opcoes.msg || '');
       } catch (err) {
         if (!sessaoAtual || !sessaoAtual.user || sessaoAtual.user.id !== userId) return;
-        mostrarPaywall(session, 'Erro ao verificar subscrição. Tenta novamente.');
+        mostrarPaywall(session, 'Erro ao verificar a assinatura. Tenta novamente.');
       }
+    }
+
+    async function aguardarPagamento(session) {
+      mostrarPaywall(session, '', 'Pagamento recebido. A ativar a tua conta…');
+      for (let i = 0; i < 20; i++) {
+        await new Promise((r) => setTimeout(r, 3000));
+        const { data: sub } = await lerSubscricao(session.user.id);
+        if (sub && sub.ativo) { subAtual = sub; mostrarApp(session); return; }
+      }
+      mostrarPaywall(session, 'O pagamento ainda não foi confirmado. Aguarda um minuto e carrega em "Já paguei — verificar". Se usaste outro email no pagamento, contacta-nos.');
     }
 
     async function terminarSessao() {
+      fecharMenu();
       if (!supabaseClient) return;
       const { error } = await supabaseClient.auth.signOut();
-      if (error) {
-        mostrarErro('Erro ao terminar sessão: ' + error.message);
-        return;
-      }
+      if (error) { mostrarErro('Erro ao terminar sessão: ' + error.message); return; }
+      appIniciada = false;
       mostrarLogin();
     }
+
+    // ---------- Eventos ----------
+    function ligarEventos() {
+      $('nav-caderno').onclick = () => irPara('caderno');
+      $('nav-fichas').onclick = () => irPara('fichas');
+      $('btn-conta').onclick = (e) => { e.stopPropagation(); const m = $('menu'); const aberto = m.classList.toggle('aberto'); $('btn-conta').setAttribute('aria-expanded', String(aberto)); };
+      document.addEventListener('click', (e) => { if (!$('menu').contains(e.target)) fecharMenu(); });
+      $('btn-exportar-tudo').onclick = exportarTudo;
+      $('btn-rever-privacidade').onclick = () => mostrarRegrasPrivacidade(false);
+      $('sel-ano').onchange = (e) => { estado.anoLetivo = e.target.value; estado.turmaId = null; preencherTurmas(); carregarTurma(); };
+      $('sel-turma').onchange = (e) => { estado.turmaId = e.target.value || null; preencherTurmas(); carregarTurma(); };
+      $('btn-nova-turma').onclick = novaTurma;
+      $('btn-primeira-turma').onclick = novaTurma;
+      $('btn-gerir-alunos').onclick = gerirAlunos;
+      $('btn-add-alunos-aviso').onclick = gerirAlunos;
+      $('alunos-grid').onclick = (e) => {
+        const b = e.target.closest('.chip'); if (!b) return;
+        estado.alunoSel = estado.alunoSel === b.dataset.id ? null : b.dataset.id;
+        document.querySelectorAll('#alunos-grid .chip').forEach((c) => c.classList.toggle('sel', c.dataset.id === estado.alunoSel));
+        if (estado.alunoSel) $('txt-registo').focus({ preventScroll: true });
+      };
+      document.querySelectorAll('.tipo-btn').forEach((b) => b.onclick = () => {
+        estado.tipoSel = b.dataset.tipo;
+        document.querySelectorAll('.tipo-btn').forEach((x) => x.classList.toggle('sel', x === b));
+        $('frases').innerHTML = FRASES[estado.tipoSel].map((f) => `<button type="button" class="frase">${esc(f)}</button>`).join('');
+      });
+      $('frases').onclick = (e) => {
+        const b = e.target.closest('.frase'); if (!b) return;
+        const t = $('txt-registo'); t.value = t.value.trim() ? t.value.trim().replace(/[.]?$/, '. ') + b.textContent : b.textContent; t.focus();
+      };
+      $('txt-registo').addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); guardarRegisto(); } });
+      $('btn-guardar-registo').onclick = guardarRegisto;
+      $('data-registo').onchange = (e) => { if (e.target.value) $('sel-periodo').value = String(periodoDe(e.target.value)); };
+      ['f-aluno', 'f-periodo', 'f-tipo'].forEach((id) => $(id).onchange = renderHistorico);
+      $('lista-registos').onclick = (e) => { const b = e.target.closest('[data-apagar]'); if (b) apagarRegisto(b.dataset.apagar); };
+      $('dialogo-corpo').addEventListener('click', (e) => {
+        const r = e.target.closest('[data-remover]'); if (r) removerAluno(r.dataset.remover);
+        if (e.target.id === 'd-apagar-turma') apagarTurma();
+      });
+      $('btn-imprimir-aluno').onclick = imprimirAluno;
+      $('btn-imprimir-conselho').onclick = imprimirConselho;
+      $('btn-csv').onclick = exportarCSV;
+      $('btn-logout').onclick = terminarSessao;
+      $('btn-paywall-logout').onclick = terminarSessao;
+    }
+
+    // ---------- Arranque ----------
+    ligarEventos();
+    const voltouDoPagamento = new URLSearchParams(location.search).get('pagamento') === 'ok';
+    if (voltouDoPagamento) history.replaceState(null, '', location.pathname);
 
     if (!window.supabase || !window.supabase.createClient) {
       mostrarErroAuth('Não foi possível carregar o módulo de autenticação. Recarrega a página.');
     } else {
-      supabaseClient = window.supabase.createClient(
-        'https://byhgsevckqbzgozajvpt.supabase.co',
-        'sb_publishable_terXyzfAJPpiqhogvFcB0A_IsUgLU7R'
-      );
+      supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
       supabaseClient.auth.getSession().then(({ data, error }) => {
-        if (error) {
-          mostrarErroAuth('Não foi possível verificar a sessão: ' + error.message);
-          mostrarLogin();
-          return;
-        }
-        if (data && data.session) {
-          verificarSubscricao(data.session);
-        } else {
-          mostrarLogin();
-        }
-      }).catch(() => {
-        mostrarLogin();
-      });
+        if (error) { mostrarErroAuth('Não foi possível verificar a sessão: ' + error.message); mostrarLogin(); return; }
+        if (data && data.session) verificarSubscricao(data.session, { aguardarPagamento: voltouDoPagamento });
+        else mostrarLogin();
+      }).catch(() => mostrarLogin());
 
       supabaseClient.auth.onAuthStateChange((_event, session) => {
-        if (!session || !session.user) {
-          mostrarLogin();
-          return;
-        }
+        if (!session || !session.user) { if (_event === 'SIGNED_OUT') { appIniciada = false; mostrarLogin(); } return; }
+        const mudouUtilizador = !sessaoAtual || !sessaoAtual.user || sessaoAtual.user.id !== session.user.id;
         sessaoAtual = session;
-        setTimeout(() => {
-          if (sessaoAtual && sessaoAtual.user && sessaoAtual.user.id === session.user.id) {
-            verificarSubscricao(session);
-          }
-        }, 0);
+        if (mudouUtilizador) setTimeout(() => { if (sessaoAtual && sessaoAtual.user && sessaoAtual.user.id === session.user.id) verificarSubscricao(session); }, 0);
       });
 
-      btnGoogle.addEventListener('click', async () => {
+      $('btn-google-login').addEventListener('click', async () => {
         mostrarErroAuth('');
-        btnGoogle.disabled = true;
-        btnGoogleText.textContent = 'A redirecionar...';
+        $('btn-google-login').disabled = true; $('btn-google-text').textContent = 'A redirecionar...';
         try {
-          const { error } = await supabaseClient.auth.signInWithOAuth({
-            provider: 'google',
-            options: { redirectTo: window.location.origin }
-          });
-          if (error) {
-            mostrarErroAuth('Erro ao iniciar sessão: ' + error.message);
-            btnGoogle.disabled = false;
-            btnGoogleText.textContent = 'Entrar com Google';
-          }
+          const { error } = await supabaseClient.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.origin } });
+          if (error) { mostrarErroAuth('Erro ao iniciar sessão: ' + error.message); $('btn-google-login').disabled = false; $('btn-google-text').textContent = 'Entrar com Google'; }
         } catch (err) {
-          mostrarErroAuth('Erro ao iniciar sessão: ' + (err.message || err));
-          btnGoogle.disabled = false;
-          btnGoogleText.textContent = 'Entrar com Google';
+          mostrarErroAuth('Erro ao iniciar sessão: ' + (err.message || err)); $('btn-google-login').disabled = false; $('btn-google-text').textContent = 'Entrar com Google';
         }
       });
 
-      btnVerificarPlano.addEventListener('click', async () => {
-        btnVerificarPlano.disabled = true;
-        btnVerificarPlano.textContent = 'A verificar...';
+      $('btn-verificar-plano').addEventListener('click', async () => {
+        const b = $('btn-verificar-plano'); b.disabled = true; b.textContent = 'A verificar...';
         try {
           const { data } = await supabaseClient.auth.getSession();
-          if (data && data.session) {
-            await verificarSubscricao(data.session);
-          } else {
-            mostrarLogin();
-          }
-        } finally {
-          btnVerificarPlano.disabled = false;
-          btnVerificarPlano.textContent = 'Verificar novamente';
-        }
+          if (data && data.session) await verificarSubscricao(data.session, { msg: 'Ainda não encontrámos uma assinatura ativa nesta conta. Se acabaste de pagar, aguarda um minuto.' });
+          else mostrarLogin();
+        } finally { b.disabled = false; b.textContent = 'Já paguei — verificar'; }
       });
-
-      document.getElementById('btn-logout').addEventListener('click', terminarSessao);
-      document.getElementById('btn-paywall-logout').addEventListener('click', terminarSessao);
     }
   </script>
-<div style="text-align: center; margin: 24px 0;">
-  <a href="https://buy.stripe.com/9B6fZh65d0ug1wr61j0Fi03" target="_blank" style="display: inline-block; background: #1e293b; color: #ffffff; padding: 14px 28px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 16px;">
-    Assinar HeyProf — € 9,90/mês
-  </a>
-</div>
-
-    
-  </body>
+</body>
 </html>
-
-
