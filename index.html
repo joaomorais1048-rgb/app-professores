@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ProProfessor — o registo diário do professor</title>
+  <title>TurmaCerta — o registo diário do professor</title>
   <meta name="description" content="Regista comportamento, evolução e ocorrências dos teus alunos em segundos e consulta anos e períodos anteriores. Fichas e testes incluídos.">
   <meta name="theme-color" content="#2f5d50">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='3' width='22' height='26' rx='3' fill='%232f5d50'/%3E%3Cpath d='M10 3v26' stroke='%23f6f3ec' stroke-width='2'/%3E%3Cpath d='M14 11h9M14 16h9M14 21h6' stroke='%23f6f3ec' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -243,7 +243,7 @@
   <!-- Ecrã de entrada -->
   <div id="auth-overlay" class="overlay no-print">
     <div class="auth-card">
-      <span class="marca"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="3" width="22" height="26" rx="3" fill="#2f5d50"/><path d="M10 3v26" stroke="#f6f3ec" stroke-width="2"/><path d="M14 11h9M14 16h9M14 21h6" stroke="#f6f3ec" stroke-width="2" stroke-linecap="round"/></svg>ProProfessor</span>
+      <span class="marca"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="3" width="22" height="26" rx="3" fill="#2f5d50"/><path d="M10 3v26" stroke="#f6f3ec" stroke-width="2"/><path d="M14 11h9M14 16h9M14 21h6" stroke="#f6f3ec" stroke-width="2" stroke-linecap="round"/></svg>TurmaCerta</span>
       <h2>O registo diário das tuas turmas, sempre à mão.</h2>
       <p>Anota comportamento, evolução e ocorrências em segundos. No fim do período, o resumo para o conselho de turma já está feito.</p>
       <button id="btn-google-login" class="btn-google" type="button">
@@ -263,7 +263,7 @@
   <!-- Ecrã de subscrição -->
   <div id="paywall-overlay" class="overlay no-print" style="display: none;">
     <div class="auth-card">
-      <span class="marca"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="3" width="22" height="26" rx="3" fill="#2f5d50"/><path d="M10 3v26" stroke="#f6f3ec" stroke-width="2"/><path d="M14 11h9M14 16h9M14 21h6" stroke="#f6f3ec" stroke-width="2" stroke-linecap="round"/></svg>ProProfessor</span>
+      <span class="marca"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="3" width="22" height="26" rx="3" fill="#2f5d50"/><path d="M10 3v26" stroke="#f6f3ec" stroke-width="2"/><path d="M14 11h9M14 16h9M14 21h6" stroke="#f6f3ec" stroke-width="2" stroke-linecap="round"/></svg>TurmaCerta</span>
       <h2>Ativa o teu caderno</h2>
       <div id="paywall-ok" class="auth-ok" role="status"></div>
       <div class="planos" role="radiogroup" aria-label="Escolhe o plano">
@@ -288,7 +288,7 @@
   <!-- Barra superior -->
   <header id="topo" class="topo no-print" style="display: none;">
     <div class="topo-in">
-      <span class="marca"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="3" width="22" height="26" rx="3" fill="#2f5d50"/><path d="M10 3v26" stroke="#f6f3ec" stroke-width="2"/><path d="M14 11h9M14 16h9M14 21h6" stroke="#f6f3ec" stroke-width="2" stroke-linecap="round"/></svg>ProProfessor</span>
+      <span class="marca"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="3" width="22" height="26" rx="3" fill="#2f5d50"/><path d="M10 3v26" stroke="#f6f3ec" stroke-width="2"/><path d="M14 11h9M14 16h9M14 21h6" stroke="#f6f3ec" stroke-width="2" stroke-linecap="round"/></svg>TurmaCerta</span>
       <div class="menu-wrap">
         <button id="btn-conta" class="btn-conta" type="button" aria-haspopup="true" aria-expanded="false"><span id="avatar" class="avatar">P</span><span id="user-email" class="em"></span></button>
         <div id="menu" class="menu" role="menu">
@@ -504,7 +504,7 @@
       </div>
     </section>
 
-    <p class="rodape-app no-print"><a href="/privacidade.html">Privacidade</a> · <a href="/termos.html">Termos</a> · ProProfessor</p>
+    <p class="rodape-app no-print"><a href="/privacidade.html">Privacidade</a> · <a href="/termos.html">Termos</a> · TurmaCerta</p>
   </div>
 
   <div id="impressao"></div>
@@ -973,7 +973,7 @@
       const [t, a, r] = await Promise.all([db().from('turmas').select('*'), db().from('alunos').select('*'), db().from('registos').select('*').limit(50000)]);
       if (t.error || a.error || r.error) { dialogo({ titulo: 'Exportação falhou', html: `<p>${esc(erroAmigavel(t.error || a.error || r.error))}</p>`, botoes: [{ texto: 'Fechar', valor: true }] }); return; }
       const dados = { exportado_em: new Date().toISOString(), conta: sessaoAtual?.user?.email, turmas: t.data, alunos: a.data, registos: r.data };
-      descarregar(new Blob([JSON.stringify(dados, null, 2)], { type: 'application/json' }), `proprofessor-dados-${hojeISO()}.json`);
+      descarregar(new Blob([JSON.stringify(dados, null, 2)], { type: 'application/json' }), `turmacerta-dados-${hojeISO()}.json`);
     }
 
     // ---------- Privacidade ----------
