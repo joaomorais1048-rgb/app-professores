@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ProfEficiente — o registo diário do professor</title>
-  <meta name="description" content="Regista comportamento, evolução e ocorrências dos teus alunos em segundos e consulta anos e períodos anteriores. Fichas e testes incluídos.">
+  <meta name="description" content="Registe comportamento, evolução e ocorrências dos seus alunos em segundos e consulte anos e períodos anteriores. Fichas e testes incluídos.">
   <meta name="theme-color" content="#2f5d50">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='3' width='22' height='26' rx='3' fill='%232f5d50'/%3E%3Cpath d='M10 3v26' stroke='%23f6f3ec' stroke-width='2'/%3E%3Cpath d='M14 11h9M14 16h9M14 21h6' stroke='%23f6f3ec' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -245,8 +245,8 @@
   <div id="auth-overlay" class="overlay no-print">
     <div class="auth-card">
       <span class="marca"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="3" width="22" height="26" rx="3" fill="#2f5d50"/><path d="M10 3v26" stroke="#f6f3ec" stroke-width="2"/><path d="M14 11h9M14 16h9M14 21h6" stroke="#f6f3ec" stroke-width="2" stroke-linecap="round"/></svg>ProfEficiente</span>
-      <h2>O registo diário das tuas turmas, sempre à mão.</h2>
-      <p>Anota comportamento, evolução e ocorrências em segundos. No fim do período, o resumo para o conselho de turma já está feito.</p>
+      <h2>O registo diário das suas turmas, sempre à mão.</h2>
+      <p>Anote comportamento, evolução e ocorrências em segundos. No fim do período, o resumo para o conselho de turma já está feito.</p>
       <button id="btn-google-login" class="btn-google" type="button">
         <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
           <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
@@ -257,7 +257,7 @@
         <span id="btn-google-text">Entrar com Google</span>
       </button>
       <div id="auth-erro" class="auth-erro" role="alert"></div>
-      <p class="letra-pequena">Ao entrar aceitas os <a href="/termos.html">Termos</a> e a <a href="/privacidade.html">Política de Privacidade</a>. 14 dias grátis; depois 7,90 €/mês ou 59 €/ano. Cancelas quando quiseres.</p>
+      <p class="letra-pequena">Ao entrar, aceita os <a href="/termos.html">Termos</a> e a <a href="/privacidade.html">Política de Privacidade</a>. 14 dias grátis; depois 7,90 €/mês ou 59 €/ano. Cancele quando quiser.</p>
     </div>
   </div>
 
@@ -265,9 +265,9 @@
   <div id="paywall-overlay" class="overlay no-print" style="display: none;">
     <div class="auth-card">
       <span class="marca"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="3" width="22" height="26" rx="3" fill="#2f5d50"/><path d="M10 3v26" stroke="#f6f3ec" stroke-width="2"/><path d="M14 11h9M14 16h9M14 21h6" stroke="#f6f3ec" stroke-width="2" stroke-linecap="round"/></svg>ProfEficiente</span>
-      <h2>Ativa o teu caderno</h2>
+      <h2>Ative o seu caderno</h2>
       <div id="paywall-ok" class="auth-ok" role="status"></div>
-      <div class="planos" role="radiogroup" aria-label="Escolhe o plano">
+      <div class="planos" role="radiogroup" aria-label="Escolha o plano">
         <label class="plano"><input type="radio" name="plano" value="anual" checked><span class="p-top"><strong>Anual</strong><em class="poupa">Poupa 38%</em></span><span class="p-preco"><b>59 €</b> / ano</span><span class="p-nota">≈ 4,92 € por mês · pagamento único anual</span></label>
         <label class="plano"><input type="radio" name="plano" value="mensal"><span class="p-top"><strong>Mensal</strong></span><span class="p-preco"><b>7,90 €</b> / mês</span><span class="p-nota">Sem fidelização</span></label>
       </div>
@@ -279,10 +279,10 @@
       </ul>
       <div id="paywall-email" class="paywall-email"></div>
       <a id="btn-assinar" class="btn-main" href="#">Experimentar 14 dias grátis</a>
-      <p class="letra-pequena" id="nota-experiencia">Hoje não pagas nada. Depois 59 €/ano; cancela antes do fim dos 14 dias e não é cobrado.</p>
+      <p class="letra-pequena" id="nota-experiencia">Hoje não paga nada. Depois 59 €/ano; cancele antes do fim dos 14 dias e não é cobrado.</p>
       <button id="btn-verificar-plano" class="btn-outline" type="button">Já ativei — verificar</button>
       <div id="paywall-msg" class="auth-erro" role="alert"></div>
-      <p class="letra-pequena">Pagamento seguro pela Stripe. Podes <a id="link-portal-paywall" href="#" target="_blank" rel="noopener">gerir ou cancelar a assinatura</a> a qualquer momento. <button id="btn-paywall-logout" class="btn-link" type="button">Sair</button></p>
+      <p class="letra-pequena">Pagamento seguro pela Stripe. Pode <a id="link-portal-paywall" href="#" target="_blank" rel="noopener">gerir ou cancelar a assinatura</a> a qualquer momento. <button id="btn-paywall-logout" class="btn-link" type="button">Sair</button></p>
     </div>
   </div>
 
@@ -293,7 +293,7 @@
       <div class="menu-wrap">
         <button id="btn-conta" class="btn-conta" type="button" aria-haspopup="true" aria-expanded="false"><span id="avatar" class="avatar">P</span><span id="user-email" class="em"></span></button>
         <div id="menu" class="menu" role="menu">
-          <div class="info"><strong>A tua conta</strong><span id="menu-email"></span><br><span id="menu-plano"></span></div>
+          <div class="info"><strong>A sua conta</strong><span id="menu-email"></span><br><span id="menu-plano"></span></div>
           <a id="link-portal" href="#" target="_blank" rel="noopener" role="menuitem">Gerir assinatura e faturas</a>
           <button id="btn-exportar-tudo" type="button" role="menuitem">Descarregar todos os meus dados</button>
           <button id="btn-rever-privacidade" type="button" role="menuitem">Regras de privacidade</button>
@@ -339,8 +339,8 @@
 
       <div id="caderno-vazio" class="card oculto">
         <div class="vazio">
-          <h3>Começa pela tua primeira turma</h3>
-          <p>Cria a turma e cola a lista de alunos. Demora menos de um minuto.</p>
+          <h3>Comece pela primeira turma</h3>
+          <p>Crie a turma e fotografe ou cole a lista de alunos. Demora menos de um minuto.</p>
           <button id="btn-primeira-turma" class="btn-main" type="button">Criar turma</button>
         </div>
       </div>
@@ -352,7 +352,7 @@
             <button id="btn-gerir-alunos" class="btn-link" type="button">Gerir alunos</button>
           </div>
           <div id="sem-alunos" class="aviso oculto">Esta turma ainda não tem alunos. <button class="btn-link" type="button" id="btn-add-alunos-aviso">Adicionar alunos</button></div>
-          <div id="alunos-grid" class="alunos-grid" aria-label="Escolhe o aluno"></div>
+          <div id="alunos-grid" class="alunos-grid" aria-label="Escolha o aluno"></div>
           <div class="tipos" role="group" aria-label="Tipo de registo">
             <button class="tipo-btn sel" data-tipo="comportamento" type="button">Comportamento</button>
             <button class="tipo-btn" data-tipo="evolucao" type="button">Evolução</button>
@@ -448,7 +448,7 @@
             </div>
           </div>
           <label for="tema">Tema ou texto de apoio</label>
-          <textarea id="tema" placeholder="Ex.: D. Afonso Henriques (ou cola aqui um texto do manual)"></textarea>
+          <textarea id="tema" placeholder="Ex.: D. Afonso Henriques (ou cole aqui um texto do manual)"></textarea>
           <div class="upload-box">
             <strong>Opcional:</strong> foto de uma página do manual
             <input type="file" id="foto-manual" accept="image/*">
@@ -459,7 +459,7 @@
         </div>
 
         <div id="painel-corrigir" class="oculto">
-          <div class="aviso">Privacidade: antes de fotografar, tapa o nome do aluno. A imagem é enviada para um serviço de IA para ser corrigida.</div>
+          <div class="aviso">Privacidade: antes de fotografar, tape o nome do aluno. A imagem é enviada para um serviço de IA para ser corrigida.</div>
           <div class="grid">
             <div>
               <label for="c-ano">Ano de escolaridade</label>
@@ -481,11 +481,11 @@
           <label for="c-disciplina">Disciplina</label>
           <input type="text" id="c-disciplina" placeholder="Ex.: História, Ciências, Português...">
           <label for="c-enunciado">Enunciado ou critérios (opcional)</label>
-          <textarea id="c-enunciado" placeholder="Cola aqui as perguntas ou critérios de correção (se tiveres)"></textarea>
+          <textarea id="c-enunciado" placeholder="Cole aqui as perguntas ou critérios de correção (se os tiver)"></textarea>
           <label for="c-respostas">Respostas do aluno (texto)</label>
-          <textarea id="c-respostas" placeholder="Cola aqui as respostas do aluno ou envia foto abaixo"></textarea>
+          <textarea id="c-respostas" placeholder="Cole aqui as respostas do aluno ou envie uma foto abaixo"></textarea>
           <div class="upload-box">
-            <strong>Fotos do teste do aluno</strong> (até 6 páginas, podes juntar uma de cada vez)
+            <strong>Fotos do teste do aluno</strong> (até 6 páginas, pode juntar uma de cada vez)
             <input type="file" id="foto-teste" accept="image/*" multiple>
             <div id="paginas-info" class="muted oculto"><span id="paginas-n"></span> <button type="button" id="btn-limpar-paginas" class="btn-link">Limpar fotos</button></div>
           </div>
@@ -501,11 +501,11 @@
           <button class="btn-sec" onclick="descarregarWord()">Descarregar Word (.doc)</button>
           <button class="btn-sec" onclick="imprimirFicha()">Imprimir</button>
         </div>
-        <div class="aviso-revisao no-print">Revê sempre as respostas e cotações geradas antes de distribuir aos alunos.</div>
+        <div class="aviso-revisao no-print">Reveja sempre as respostas e cotações geradas antes de distribuir aos alunos.</div>
         <div id="conteudo-ficha"></div>
         <div id="guardar-nota" class="guardar-nota no-print oculto">
           <h3>Guardar no histórico do aluno</h3>
-          <p class="muted">Confirma a classificação antes de guardar. O nome do aluno não é enviado para a IA.</p>
+          <p class="muted">Confirme a classificação antes de guardar. O nome do aluno não é enviado para a IA.</p>
           <label for="n-turma">Turma</label><select id="n-turma"></select>
           <label for="n-aluno">Aluno</label><select id="n-aluno"></select>
           <label for="n-nota">Classificação final</label><input type="text" id="n-nota" placeholder="Ex.: 14 valores ou 72%" maxlength="40">
@@ -604,13 +604,13 @@
       if (!msg) { box.style.display = 'none'; box.textContent = ''; return; }
       box.textContent = msg; box.style.display = 'block';
     }
-    function lerImagemReduzida(file) {
+    function lerImagemReduzida(file, max = 1200) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = (e) => {
           const img = new Image();
           img.onload = () => {
-            const max = 1200; let w = img.width, h = img.height;
+            let w = img.width, h = img.height;
             if (w > max || h > max) { if (w > h) { h = Math.round(h * max / w); w = max; } else { w = Math.round(w * max / h); h = max; } }
             const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h;
             canvas.getContext('2d').drawImage(img, 0, 0, w, h);
@@ -648,7 +648,7 @@
       const turma = $('n-turma').value;
       const pedido = await db().from('alunos').select('id, numero, nome').eq('turma_id', turma).order('numero', { nullsFirst: false }).order('nome');
       if (turma !== $('n-turma').value) return;
-      $('n-aluno').innerHTML = '<option value="">Escolhe o aluno</option>' + (pedido.data || []).map((a) => `<option value="${a.id}">${a.numero ? a.numero + '. ' : ''}${esc(a.nome)}</option>`).join('');
+      $('n-aluno').innerHTML = '<option value="">Escolha o aluno</option>' + (pedido.data || []).map((a) => `<option value="${a.id}">${a.numero ? a.numero + '. ' : ''}${esc(a.nome)}</option>`).join('');
     }
     function prepararNota(disciplina) {
       discCorrigida = disciplina;
@@ -665,7 +665,7 @@
     async function guardarNota() {
       const fb = $('n-feedback');
       const aluno = $('n-aluno').value; const nota = $('n-nota').value.trim(); const obs = $('n-obs').value.trim();
-      if (!aluno || !nota) { fb.textContent = 'Escolhe o aluno e confirma a classificação.'; return; }
+      if (!aluno || !nota) { fb.textContent = 'Escolha o aluno e confirme a classificação.'; return; }
       const data = hojeISO();
       const texto = `Teste${discCorrigida ? ' de ' + discCorrigida.slice(0, 60) : ''}: ${nota}.${obs ? ' ' + obs : ''}`;
       const novo = { turma_id: $('n-turma').value, aluno_id: aluno, data, periodo: periodoDe(data), tipo: 'evolucao', texto };
@@ -687,19 +687,19 @@
         dados.escala = $('escala').value; dados.tema = $('tema').value.trim();
         dados.criterios = $('criterios').checked; dados.adaptada = $('adaptada').checked;
         ficheiro = $('foto-manual').files[0];
-        if (!dados.disciplina || (!dados.tema && !ficheiro)) { mostrarErro('Preenche a disciplina e o tema (ou anexa uma foto do manual).'); return; }
+        if (!dados.disciplina || (!dados.tema && !ficheiro)) { mostrarErro('Preencha a disciplina e o tema (ou anexe uma foto do manual).'); return; }
       } else {
         dados.ano = $('c-ano').value; dados.escala = $('c-escala').value; dados.disciplina = $('c-disciplina').value.trim();
         dados.enunciado = $('c-enunciado').value.trim(); dados.respostas = $('c-respostas').value.trim();
-        if (!dados.respostas && !paginas.length) { mostrarErro('Cola as respostas do aluno ou anexa fotos do teste.'); return; }
+        if (!dados.respostas && !paginas.length) { mostrarErro('Cole as respostas do aluno ou anexe fotos do teste.'); return; }
       }
-      if (!supabaseClient) { mostrarErro('Módulo de autenticação indisponível. Recarrega a página.'); return; }
+      if (!supabaseClient) { mostrarErro('Módulo de autenticação indisponível. Recarregue a página.'); return; }
       btn.disabled = true;
       btn.textContent = modo === 'criar' ? 'A gerar ficha...' : 'A corrigir teste...';
       try {
         const { data: sessData, error: sessError } = await supabaseClient.auth.getSession();
         const session = sessData ? sessData.session : null;
-        if (sessError || !session || !session.access_token) { mostrarLogin(); throw new Error('Sessão expirada. Volta a iniciar sessão.'); }
+        if (sessError || !session || !session.access_token) { mostrarLogin(); throw new Error('Sessão expirada. Volte a iniciar sessão.'); }
         if (ficheiro) { const img = await lerImagemReduzida(ficheiro); dados.imagemBase64 = img.base64; dados.imagemMime = img.mime; }
         if (modo === 'corrigir' && paginas.length) dados.imagens = await Promise.all(paginas.map(async (f) => (await lerImagemReduzida(f)).base64));
         const resp = await fetch('/.netlify/functions/gerar', {
@@ -749,8 +749,8 @@
 
     function erroAmigavel(error) {
       const m = (error && error.message) || String(error);
-      if (/row-level security/i.test(m)) return 'Sem permissão para gravar. Confirma que a tua assinatura está ativa.';
-      if (/Failed to fetch|NetworkError/i.test(m)) return 'Sem ligação à internet. Tenta novamente.';
+      if (/row-level security/i.test(m)) return 'Sem permissão para gravar. Confirma que a assinatura está ativa.';
+      if (/Failed to fetch|NetworkError/i.test(m)) return 'Sem ligação à internet. Tente novamente.';
       if (/check constraint/i.test(m)) return 'Algum campo tem um formato inválido.';
       return m;
     }
@@ -843,14 +843,14 @@
           <span class="data" title="${dataPT(r.data)} · ${r.periodo}.º período">${dataCurta(r.data)}<br>${r.periodo}.º P</span>
           <div class="txt"><span class="quem">${esc(nomeAluno(r.aluno_id))}</span><span class="etq ${r.tipo}">${TIPOS[r.tipo]}</span>${esc(r.texto)}</div>
           <button class="apagar" type="button" data-apagar="${r.id}" aria-label="Apagar registo" title="Apagar">×</button>
-        </li>`).join('') + (lista.length > 300 ? `<li class="muted" style="text-align:center">A mostrar 300 de ${lista.length}. Usa os filtros ou exporta para ver tudo.</li>` : '');
+        </li>`).join('') + (lista.length > 300 ? `<li class="muted" style="text-align:center">A mostrar 300 de ${lista.length}. Use os filtros ou exporte para ver tudo.</li>` : '');
     }
 
     async function guardarRegisto() {
       const fb = $('feedback-registo');
       const texto = $('txt-registo').value.trim();
-      if (!estado.alunoSel) { fb.textContent = 'Escolhe primeiro o aluno (ou "Turma toda").'; return; }
-      if (!texto) { fb.textContent = 'Escreve o registo ou toca numa frase rápida.'; $('txt-registo').focus(); return; }
+      if (!estado.alunoSel) { fb.textContent = 'Escolha primeiro o aluno (ou "Turma toda").'; return; }
+      if (!texto) { fb.textContent = 'Escreva o registo ou toque numa frase rápida.'; $('txt-registo').focus(); return; }
       const data = $('data-registo').value || hojeISO();
       const periodo = Number($('sel-periodo').value);
       const btn = $('btn-guardar-registo'); btn.disabled = true; btn.textContent = 'A guardar...';
@@ -882,6 +882,40 @@
       });
     }
 
+    const campoFotoLista = (alvo) => `
+      <div class="upload-box">
+        <strong>Fotografar a lista</strong> em vez de escrever
+        <input type="file" accept="image/*" data-foto-lista="${alvo}">
+        <p class="muted" style="margin:6px 0 0">A foto é enviada para um serviço de IA (Google Gemini) e não fica guardada por nós. Tape outros dados que a lista tenha (contactos, datas, notas). Confirme os nomes antes de gravar.</p>
+        <div class="muted" data-foto-estado role="status"></div>
+      </div>`;
+    async function lerListaDeFoto(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const caixa = input.closest('.upload-box');
+      const estadoEl = caixa.querySelector('[data-foto-estado]');
+      const alvo = $(input.dataset.fotoLista);
+      input.disabled = true; estadoEl.textContent = 'A ler a lista...';
+      try {
+        const { data: s } = await supabaseClient.auth.getSession();
+        if (!s || !s.session) throw new Error('Sessão expirada. Volte a iniciar sessão.');
+        const img = await lerImagemReduzida(file, 2000);
+        const resp = await fetch('/.netlify/functions/gerar', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + s.session.access_token },
+          body: JSON.stringify({ modo: 'lista', imagens: [img.base64] })
+        });
+        const r = await resp.json().catch(() => ({}));
+        if (!resp.ok) throw new Error(r.error || 'Não foi possível ler a lista.');
+        if (!r.alunos || !r.alunos.length) throw new Error('Não encontrámos nomes na foto. Tente uma foto mais direita e com boa luz.');
+        const linhas = r.alunos.map((a) => (a.numero ? a.numero + ' ' : '') + a.nome).join('\n');
+        alvo.value = (alvo.value.trim() ? alvo.value.trim() + '\n' : '') + linhas;
+        estadoEl.textContent = r.alunos.length + ' alunos lidos. Confirme e corrija antes de gravar.';
+      } catch (err) {
+        estadoEl.textContent = err.message;
+      } finally { input.disabled = false; input.value = ''; }
+    }
+
     async function novaTurma() {
       const anoSug = anoLetivoDe(new Date());
       const res = await dialogo({
@@ -894,14 +928,15 @@
           <label for="d-disc">Disciplina</label><input type="text" id="d-disc" maxlength="60" placeholder="Ex.: Matemática">
           <label for="d-alunos">Alunos (um por linha, opcional)</label>
           <textarea id="d-alunos" placeholder="1 Ana&#10;2 Bruno&#10;3 Carolina"></textarea>
-          <p class="muted">Basta o número e o primeiro nome. Podes adicionar mais tarde.</p>
+          ${campoFotoLista('d-alunos')}
+          <p class="muted">Basta o número e o primeiro nome. Pode adicionar mais tarde.</p>
           <div id="d-erro" class="auth-erro"></div>`,
         botoes: [{ texto: 'Cancelar', valor: null }, {
           texto: 'Criar turma', classe: 'primario', valor: 'ok',
           validar: async () => {
             const nome = $('d-nome').value.trim(), ano = $('d-ano').value.trim(), disc = $('d-disc').value.trim();
             const err = (m) => { $('d-erro').textContent = m; $('d-erro').style.display = 'block'; return false; };
-            if (!nome) return err('Indica o nome da turma.');
+            if (!nome) return err('Indique o nome da turma.');
             if (!/^\d{4}\/\d{4}$/.test(ano)) return err('O ano letivo deve ter o formato 2026/2027.');
             const { data: t, error } = await db().from('turmas').insert({ nome, ano_letivo: ano, disciplina: disc || null }).select().single();
             if (error) return err(erroAmigavel(error));
@@ -929,6 +964,7 @@
           <ul style="padding:0;margin:0 0 14px;max-height:220px;overflow-y:auto" id="d-lista">${linhas || '<li class="muted" style="list-style:none">Sem alunos.</li>'}</ul>
           <label for="d-novos">Adicionar alunos (um por linha)</label>
           <textarea id="d-novos" placeholder="12 Diogo&#10;13 Eva"></textarea>
+          ${campoFotoLista('d-novos')}
           <div id="d-erro" class="auth-erro"></div>
           <hr style="border:none;border-top:1px solid var(--linha);margin:14px 0">
           <button class="btn-peq perigo" type="button" id="d-apagar-turma">Apagar esta turma e todos os registos</button>`,
@@ -936,7 +972,7 @@
           texto: 'Adicionar', classe: 'primario', valor: 'ok',
           validar: async () => {
             const novos = lerAlunosColados($('d-novos').value).map((a) => ({ ...a, turma_id: estado.turmaId }));
-            if (!novos.length) { $('d-erro').textContent = 'Escreve pelo menos um aluno.'; $('d-erro').style.display = 'block'; return false; }
+            if (!novos.length) { $('d-erro').textContent = 'Escreva pelo menos um aluno.'; $('d-erro').style.display = 'block'; return false; }
             const { error } = await db().from('alunos').insert(novos);
             if (error) { $('d-erro').textContent = erroAmigavel(error); $('d-erro').style.display = 'block'; return false; }
             return true;
@@ -1042,15 +1078,15 @@
       fecharMenu();
       const ok = await dialogo({
         titulo: 'Antes de começar: dados dos alunos',
-        html: `<p>Estás a registar dados pessoais de menores. Para cumprir o RGPD e as regras da tua escola:</p>
+        html: `<p>Está a registar dados pessoais de menores. Para cumprir o RGPD e as regras da sua escola:</p>
           <ul>
-            <li>Usa só o <strong>número e o primeiro nome</strong> do aluno. Não precisas de apelidos, datas de nascimento ou contactos.</li>
-            <li><strong>Não registes</strong> dados de saúde, diagnósticos, religião, origem étnica, situação familiar ou social.</li>
-            <li>Escreve factos observáveis ("não trouxe o material"), não juízos sobre a pessoa.</li>
-            <li>Segue as orientações do teu agrupamento e do encarregado de proteção de dados (EPD).</li>
-            <li>No fim do ano, exporta o que precisares e apaga as turmas que já não usas.</li>
+            <li>Use só o <strong>número e o primeiro nome</strong> do aluno. Não precisa de apelidos, datas de nascimento ou contactos.</li>
+            <li><strong>Não registe</strong> dados de saúde, diagnósticos, religião, origem étnica, situação familiar ou social.</li>
+            <li>Escreva factos observáveis ("não trouxe o material"), não juízos sobre a pessoa.</li>
+            <li>Siga as orientações do seu agrupamento e do encarregado de proteção de dados (EPD).</li>
+            <li>No fim do ano, exporte o que precisar e apague as turmas que já não usa.</li>
           </ul>
-          <p>Os teus registos só são visíveis para ti, ficam guardados na União Europeia e podes exportá-los ou apagá-los quando quiseres. <a href="/privacidade.html" target="_blank" rel="noopener">Política de privacidade</a>.</p>`,
+          <p>Os seus registos só são visíveis para si, ficam guardados na União Europeia e pode exportá-los ou apagá-los quando quiser. <a href="/privacidade.html" target="_blank" rel="noopener">Política de privacidade</a>.</p>`,
         botoes: obrigatorio ? [{ texto: 'Compreendo e aceito', classe: 'primario', valor: true }] : [{ texto: 'Fechar', valor: true }]
       });
       if (ok) localStorage.setItem('ct_privacidade', VERSAO_PRIVACIDADE);
@@ -1093,7 +1129,7 @@
       const atualizarBotao = () => {
         const plano = (document.querySelector('input[name="plano"]:checked') || {}).value || 'anual';
         $('btn-assinar').href = LINKS_PAGAMENTO[plano] + '?' + params.toString();
-        $('nota-experiencia').textContent = 'Hoje não pagas nada. Depois ' + (plano === 'anual' ? '59 €/ano' : '7,90 €/mês') + '; cancela antes do fim dos 14 dias e não é cobrado.';
+        $('nota-experiencia').textContent = 'Hoje não paga nada. Depois ' + (plano === 'anual' ? '59 €/ano' : '7,90 €/mês') + '; cancele antes do fim dos 14 dias e não é cobrado.';
       };
       document.querySelectorAll('input[name="plano"]').forEach((r) => r.onchange = atualizarBotao);
       atualizarBotao();
@@ -1141,23 +1177,23 @@
         const ativo = sub && sub.ativo === true;
         const dentroDaValidade = !sub || !sub.plano_ate || new Date(sub.plano_ate).getTime() > Date.now();
         if (ativo && dentroDaValidade) mostrarApp(session);
-        else if (ativo && !dentroDaValidade) mostrarPaywall(session, 'A tua assinatura terminou. Renova para continuares a usar o caderno. Os teus registos continuam guardados.');
+        else if (ativo && !dentroDaValidade) mostrarPaywall(session, 'A assinatura terminou. Renove para continuar a usar o caderno. Os seus registos continuam guardados.');
         else if (opcoes.aguardarPagamento) aguardarPagamento(session);
         else mostrarPaywall(session, opcoes.msg || '');
       } catch (err) {
         if (!sessaoAtual || !sessaoAtual.user || sessaoAtual.user.id !== userId) return;
-        mostrarPaywall(session, 'Erro ao verificar a assinatura. Tenta novamente.');
+        mostrarPaywall(session, 'Erro ao verificar a assinatura. Tente novamente.');
       }
     }
 
     async function aguardarPagamento(session) {
-      mostrarPaywall(session, '', 'Pagamento recebido. A ativar a tua conta…');
+      mostrarPaywall(session, '', 'Pagamento recebido. A ativar a sua conta…');
       for (let i = 0; i < 20; i++) {
         await new Promise((r) => setTimeout(r, 3000));
         const { data: sub } = await lerSubscricao(session.user.id);
         if (sub && sub.ativo) { subAtual = sub; mostrarApp(session); return; }
       }
-      mostrarPaywall(session, 'O pagamento ainda não foi confirmado. Aguarda um minuto e carrega em "Já ativei — verificar". Se usaste outro email no pagamento, contacta-nos.');
+      mostrarPaywall(session, 'O pagamento ainda não foi confirmado. Aguarde um minuto e carregue em "Já ativei — verificar". Se usou outro email no pagamento, contacte-nos.');
     }
 
     async function terminarSessao() {
@@ -1211,6 +1247,7 @@
       $('btn-imprimir-conselho').onclick = imprimirConselho;
       $('btn-csv').onclick = exportarCSV;
       $('foto-teste').onchange = juntarPaginas;
+      $('dialogo-corpo').addEventListener('change', (e) => { if (e.target.dataset.fotoLista) lerListaDeFoto(e.target); });
       $('btn-limpar-paginas').onclick = () => { paginas = []; mostrarPaginas(); };
       $('n-turma').onchange = alunosParaNota;
       $('n-aluno').onchange = () => { $('btn-guardar-nota').disabled = false; $('n-feedback').textContent = ''; };
@@ -1225,7 +1262,7 @@
     if (voltouDoPagamento) history.replaceState(null, '', location.pathname);
 
     if (!window.supabase || !window.supabase.createClient) {
-      mostrarErroAuth('Não foi possível carregar o módulo de autenticação. Recarrega a página.');
+      mostrarErroAuth('Não foi possível carregar o módulo de autenticação. Recarregue a página.');
     } else {
       supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
@@ -1257,7 +1294,7 @@
         const b = $('btn-verificar-plano'); b.disabled = true; b.textContent = 'A verificar...';
         try {
           const { data } = await supabaseClient.auth.getSession();
-          if (data && data.session) await verificarSubscricao(data.session, { msg: 'Ainda não encontrámos uma assinatura ativa nesta conta. Se acabaste de pagar, aguarda um minuto.' });
+          if (data && data.session) await verificarSubscricao(data.session, { msg: 'Ainda não encontrámos uma assinatura ativa nesta conta. Se acabou de pagar, aguarde um minuto.' });
           else mostrarLogin();
         } finally { b.disabled = false; b.textContent = 'Já ativei — verificar'; }
       });
