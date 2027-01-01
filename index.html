@@ -749,7 +749,7 @@
 
     function erroAmigavel(error) {
       const m = (error && error.message) || String(error);
-      if (/row-level security/i.test(m)) return 'Sem permissão para gravar. Confirma que a assinatura está ativa.';
+      if (/row-level security/i.test(m)) return 'Sem permissão para gravar. Confirme que a assinatura está ativa.';
       if (/Failed to fetch|NetworkError/i.test(m)) return 'Sem ligação à internet. Tente novamente.';
       if (/check constraint/i.test(m)) return 'Algum campo tem um formato inválido.';
       return m;
